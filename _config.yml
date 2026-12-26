@@ -11,10 +11,10 @@ locale                   : "en-US"
 title                    : "Shaoxiang Guo"
 title_separator          : "-"
 name                     : &name "Shaoxiang Guo (郭少翔)"
-description              : &description "personal description"
+description              : &description "Shaoxiang Guo (郭少翔) · Postdoctoral researcher at Zhejiang University working on audio-visual speaker diarization, 3D vision and optical alignment."
 url                      : "https://shaoxiang23.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "https://github.com/ShaoXiang23/ShaoXiang23.github.io"
+repository               : "ShaoXiang23/ShaoXiang23.github.io"
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
@@ -83,12 +83,12 @@ analytics:
 author:
   name             : "Shaoxiang Guo (郭少翔)"
   avatar           : "wechat1.png"
-  bio              : "Postdoctoral Researcher at Zhejiang University (CIEE). Previously at the National Robotarium (EPSRC project). Interests: monocular 3D hand reconstruction, geometry-aware learning, and vision for real-world optical alignment; exploring speaker diarization."
-  location         : "Edinburgh, Scotland, UK."
+  bio              : "Postdoctoral researcher at Zhejiang University. Audio-visual speaker diarization, 3D vision and optical alignment."
+  location         : "Hangzhou, China"
   employer         : 
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=dtqh5RQAAAAJ&hl=en&oi=ao"
-  email            : "gsx311381@gmail.com"
+  email            : "guoshaoxiang@zju.edu.cn"
   researchgate     : "https://www.researchgate.net/profile/Shaoxiang-Guo"
   uri              :
   bitbucket        :
@@ -97,14 +97,14 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : "https://shaoxiang23.github.io"
+  github           : "ShaoXiang23"
   google_plus      :
   keybase          :
   instagram        :
   impactstory      : 
   lastfm           :
   linkedin         :
-  orcid            : "0000-0001-6836-284X"
+  orcid            : "https://orcid.org/0000-0001-6836-284X"
   pinterest        :
   soundcloud       :
   stackoverflow    : 
@@ -124,6 +124,35 @@ include:
   - _pages
   - files
 exclude:
+  # Keep the Academic Pages examples in git, out of the public site.
+  - _posts
+  - _talks
+  - _teaching
+  - _portfolio
+  - _publications
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/sitemap.md
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/teaching.html
+  - _pages/terms.md
+  - _pages/year-archive.html
+  - files/paper1.pdf
+  - files/paper2.pdf
+  - files/paper3.pdf
+  - talkmap
+  - talkmap.py
+  - talkmap.ipynb
+  - markdown_generator
+  - CONTRIBUTING.md
+  - CHANGELOG.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
@@ -256,7 +285,7 @@ sass:
 permalink: /:categories/:title/
 # paginate: 5 # amount of posts to show
 # paginate_path: /page:num/
-timezone: America/Los_Angeles # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins

@@ -1,31 +1,22 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# Shaoxiang Guo · 郭少翔
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+[Academic homepage](https://shaoxiang23.github.io/) · [Publications](https://shaoxiang23.github.io/publications/) · [CV](https://shaoxiang23.github.io/cv/) · [ORCID](https://orcid.org/0000-0001-6836-284X)
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+I am a postdoctoral researcher at Zhejiang University. My work spans audio-visual speaker diarization, 3D hand reconstruction and optical alignment.
 
-# Instructions
+This repository serves my bilingual research site on GitHub Pages. It includes five illustrated first-author papers, a rotating 3D hand illustration, a searchable bibliography with BibTeX export, six video demos and a printable CV.
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+## Updating the site
 
-See more info at https://academicpages.github.io/
+- Edit the English and Chinese introductions in [profile.html](_includes/profile.html), appointments in [positions.html](_includes/positions.html) and education and honors in [resume.html](_includes/resume.html).
+- Update contact and profile links in [_config.yml](_config.yml).
+- Keep papers in [works.yml](_data/works.yml) in reverse chronological order. Use the final publication title, author order, venue and DOI. Featured items also include a figure, a caption and a short explanation in each language.
+- Maintain video links in [demos.yml](_data/demos.yml). The clips stay on the original hosting services.
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+The publications page checks public ORCID records in the browser. It shows eligible new records separately from the reviewed list. It never writes to the repository. The site remains readable without JavaScript or an ORCID connection.
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+## Development
 
-# Changelog -- bugfixes and enhancements
+Use `bundle install` and `bundle exec jekyll serve` to preview the site locally. The public pages use the [scholar layout](_layouts/scholar.html). GitHub Pages builds the site from the `master` branch.
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
-
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+The repository originated from [Academic Pages](https://github.com/academicpages/academicpages.github.io), built on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) by Michael Rose. The original [license](LICENSE) is retained. [DM Sans](assets/dm-sans-license.txt) is distributed under the SIL Open Font License. Publication figures belong to their respective authors and publishers.

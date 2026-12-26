@@ -1,0 +1,51 @@
+<div class="papers">
+  {% for work in site.data.works %}
+  {% if page.section == 'publications' or work.selected %}
+    {% if work.kind == "journal" %}{% assign entry = "article" %}{% assign venueKey = "journal" %}
+    {% elsif work.kind == "conference" %}{% assign entry = "inproceedings" %}{% assign venueKey = "booktitle" %}
+    {% else %}{% assign entry = "misc" %}{% assign venueKey = "howpublished" %}{% endif %}
+    <article id="{{ work.id }}" class="paper" data-kind="{{ work.kind }}">
+      {% if page.section == 'home' %}
+      <a href="{{ work.image }}" class="figure" data-id="{{ work.id }}" aria-label="View figure / 查看插图 · {{ work.short }} {{ work.year }}">
+        <img src="{{ work.image }}" loading="lazy" alt="{{ work.caption | escape }}">
+        <span lang="en">{% if work.id == 'stereo' %}Explore 3D{% else %}View figure{% endif %} ↗</span>
+        <span lang="zh">{% if work.id == 'stereo' %}三维交互{% else %}查看大图{% endif %} ↗</span>
+        <template>{{ work.captioncn }}</template>
+      </a>
+      <div>
+      {% endif %}
+      <div class="venue"><span>{{ work.short }}</span> {{ work.year }}
+        {% if work.kind == 'abstract' %}<small lang="en">Abstract</small><small lang="zh">会议摘要</small>{% endif %}
+        {% if work.kind == 'preprint' %}<small lang="en">Preprint</small><small lang="zh">预印本</small>{% endif %}
+      </div>
+      {% unless page.section == 'home' %}<div>{% endunless %}
+        <h3><a href="{{ work.url }}">{{ work.title | escape }} <svg><use href="#out"/></svg></a></h3>
+        {% if page.section == 'home' %}<p class="abstract" lang="en">{{ work.intro | escape }}</p><p class="abstract" lang="zh">{{ work.cn | escape }}</p>{% endif %}
+        <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}</p>
+        {% if work.id == 'alignment' %}<small lang="en">Shaoxiang Guo and Donald Risbridger contributed equally.</small><small lang="zh">郭少翔与 Donald Risbridger 为共同第一作者。</small>{% endif %}
+        <div class="links">
+          {% if work.doi %}<a href="{{ work.url }}">DOI</a>{% endif %}
+          {% if work.open %}<a href="{{ work.open }}"><span lang="en">Full text</span><span lang="zh">全文</span></a>{% endif %}
+          {% if work.arxiv %}<a href="https://arxiv.org/abs/{{ work.arxiv }}">arXiv</a>{% endif %}
+          {% if work.dataset %}<a href="{{ work.dataset }}"><span lang="en">Dataset subset</span><span lang="zh">数据子集</span></a>{% endif %}
+          {% if work.video %}<a href="{{ work.video }}"><span lang="en">Video</span><span lang="zh">演示</span></a>{% endif %}
+          {% if work.code %}<a href="{{ work.code }}"><span lang="en">Code</span><span lang="zh">代码</span></a>{% endif %}
+          <button class="cite interactive" aria-label="Copy BibTeX / 复制引用"><svg><use href="#copy"/></svg><span>BibTeX</span></button>
+        </div>
+        <pre hidden>@{{ entry }}{sg{{ work.year }}{{ work.id }},
+  title = {&#123;{{ work.title | escape }}&#125;},
+  author = { {{- work.authors | replace: ', ', ' and ' | escape -}} },
+  {{ venueKey }} = { {{- work.venue | escape -}} },
+  year = { {{- work.year -}} },
+{% if work.volume %}  volume = { {{- work.volume -}} },
+{% endif %}{% if work.issue %}  number = { {{- work.issue -}} },
+{% endif %}{% if work.page %}  pages = { {{- work.page | replace: '-', '--' -}} },
+{% endif %}{% if work.doi %}  doi = { {{- work.doi -}} },
+{% endif %}{% if work.kind == 'abstract' %}  note = {Conference abstract},
+{% endif %}  url = { {{- work.url -}} }
+}</pre>
+      </div>
+    </article>
+  {% endif %}
+  {% endfor %}
+</div>

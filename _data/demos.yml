@@ -1,0 +1,29 @@
+- title: "Laser resonator alignment"
+  zh: "激光谐振腔自动对准"
+  url: "https://www.youtube.com/watch?v=Y2_CL1JyBng"
+  image: "/images/demo1.png"
+
+- title: "Two-hand mesh reconstruction"
+  zh: "双手三维网格重建"
+  url: "https://drive.google.com/file/d/1b5HXJzWn8SYyl-6T-VeqX24cm6BgwGzr/view"
+  image: "/images/demo2.png"
+
+- title: "3D hand pose estimation"
+  zh: "三维手部姿态估计"
+  url: "https://drive.google.com/file/d/1hTFWWoC1p27ofxgKCUKKnrLJcgV7j2TY/view"
+  image: "/images/demo3.png"
+
+- title: "Gesture recognition"
+  zh: "手势识别"
+  url: "https://drive.google.com/file/d/1yS9MTQ0KTx4AjR8lAG2_QrUkk21S3WvJ/view"
+  image: "/images/demo4.png"
+
+- title: "Gait recognition"
+  zh: "步态识别"
+  url: "https://drive.google.com/file/d/19aA9ruK_JbwvVduVwIFJ4at8P6SWwgWB/view"
+  image: "/images/demo5.png"
+
+- title: "Humanoid motion imitation"
+  zh: "人形机器人动作模仿"
+  url: "https://drive.google.com/file/d/1Lx5mv-4OCsTzcO0y0ytb4DF8Zr952TL5/view"
+  image: "/images/demo6.png"

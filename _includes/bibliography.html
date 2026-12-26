@@ -1,0 +1,19 @@
+<section class="pagehead">
+  <h1 lang="en">Publications</h1><h1 lang="zh">论文与学术成果</h1>
+  <p lang="en">Journal articles, conference papers, abstracts and preprints. See also <a href="{{ site.author.orcid }}">ORCID</a> and <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">Google Scholar</a>.</p>
+  <p lang="zh">收录期刊论文、会议论文、会议摘要及预印本。另见 <a href="{{ site.author.orcid }}">ORCID</a> 和 <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">Google Scholar</a>。</p>
+  <div id="updates" hidden></div>
+  <div class="filters interactive">
+    <div id="types" role="group" aria-label="Publication type / 成果类型">
+      {% assign types = "all,journal,conference,abstract,preprint" | split: "," %}
+      {% assign english = "All,Journals,Conferences,Abstracts,Preprints" | split: "," %}
+      {% assign chinese = "全部,期刊,会议,摘要,预印本" | split: "," %}
+      {% for type in types %}
+      <button data-type="{{ type }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span lang="en">{{ english[forloop.index0] }}</span><span lang="zh">{{ chinese[forloop.index0] }}</span></button>
+      {% endfor %}
+    </div>
+    <input type="search" id="search" placeholder="Search papers, authors, years…" aria-label="Search publications / 检索论文">
+  </div>
+  <div id="result" aria-live="polite"></div>
+  {% include papers.html %}
+</section>

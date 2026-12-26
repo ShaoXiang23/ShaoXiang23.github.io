@@ -1,0 +1,76 @@
+<section class="hero" id="about">
+  <div class="intro">
+    <h1>Shaoxiang Guo <span class="han">郭少翔</span></h1>
+    <p class="position" lang="en">Postdoctoral Researcher <span>at</span> <a href="https://www.zju.edu.cn/english/">Zhejiang University</a></p>
+    <p class="position" lang="zh"><a href="https://www.zju.edu.cn/">浙江大学</a> 信息与电子工程学院博士后</p>
+    <p lang="en">I work with Prof. Susanto Rahardja at Zhejiang University on <strong>audio-visual speaker diarization</strong>. We study how to tell who spoke when in recordings of group conversations.</p>
+    <p lang="zh">我在浙江大学与 Susanto Rahardja 教授合作，研究<strong>音视频说话人分割与聚类</strong>，也就是在多人对话中判断谁在什么时候说了话。</p>
+    <p lang="en">Previously, I worked on laser alignment at the National Robotarium in Edinburgh. I received my PhD from Ocean University of China in 2024, where I studied 3D hand pose estimation with Prof. Junyu Dong.</p>
+    <p lang="zh">此前，我在爱丁堡的英国国家机器人中心研究激光自动对准。2024 年，我在中国海洋大学获得博士学位，师从董军宇教授，博士期间主要研究三维手部姿态估计。</p>
+    <div class="profiles">
+      <a class="primary" href="mailto:{{ site.author.email }}"><svg><use href="#mail"/></svg><span lang="en">Email</span><span lang="zh">邮件</span></a>
+      <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ"><svg><use href="#scholar"/></svg>Google Scholar</a>
+      <a href="https://github.com/ShaoXiang23"><svg><use href="#github"/></svg>GitHub</a>
+      <a href="{{ site.author.orcid }}"><svg><use href="#orcid"/></svg>ORCID</a>
+    </div>
+  </div>
+  <div class="portrait"><img src="/images/wechat1.png" width="940" height="1117" fetchpriority="high" alt="Shaoxiang Guo in Edinburgh"></div>
+</section>
+
+<section id="research">
+  <span class="anchor" id="projects"></span>
+  <h2 lang="en">Research</h2><h2 lang="zh">研究方向</h2>
+  <div class="fields">
+    <article>
+      <div class="art"><img src="/assets/speech.svg" alt="" width="340" height="148"></div>
+      <h3 lang="en">Speaker diarization</h3><h3 lang="zh">说话人分割与聚类</h3>
+      <p lang="en">I’m interested in when seeing a speaker helps us follow a conversation, especially when several voices overlap.</p>
+      <p lang="zh">多人同时开口时，看到说话人的画面能带来哪些帮助？这是我目前关注的问题。</p>
+      <a href="/cv/#experience" class="more"><span lang="en">Research background</span><span lang="zh">科研经历</span><svg><use href="#arrow"/></svg></a>
+    </article>
+    <article>
+      <div class="art"><img src="/assets/hand.svg" alt="" width="340" height="148"></div>
+      <h3 lang="en">3D hand reconstruction</h3><h3 lang="zh">三维手部重建</h3>
+      <p lang="en">My work on hands spans joint estimation, language supervision and recovering a 3D mesh from one camera.</p>
+      <p lang="zh">从手部关节定位，到用文字描述关节的相对位置，再到从单张图像恢复三维手部网格。</p>
+      <a class="more" href="#stereo"><span lang="en">Read the paper</span><span lang="zh">查看论文</span><svg><use href="#arrow"/></svg></a>
+    </article>
+    <article>
+      <div class="art"><img src="/assets/optics.svg" alt="" width="340" height="148"></div>
+      <h3 lang="en">Laser alignment</h3><h3 lang="zh">激光自动对准</h3>
+      <p lang="en">In Edinburgh, we built and tested a system that adjusts a laser resonator using images of its beam.</p>
+      <p lang="zh">在爱丁堡，我们搭建并测试了一套利用光斑图像调节激光谐振腔的系统。</p>
+      <a class="more" href="#demo"><span lang="en">Watch the system</span><span lang="zh">查看实机演示</span><svg><use href="#arrow"/></svg></a>
+    </article>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="heading">
+    <h2 lang="en">First-author papers</h2><h2 lang="zh">第一作者论文</h2>
+    <a class="more" href="/publications/"><span lang="en">All publications</span><span lang="zh">全部论文</span><svg><use href="#arrow"/></svg></a>
+  </div>
+  {% include papers.html %}
+  {% include viewer.html %}
+</section>
+<section id="demo">
+  <h2 lang="en">Research demos</h2><h2 lang="zh">研究演示</h2>
+  <div class="videos">
+    {% for demo in site.data.demos %}
+    <a href="{{ demo.url }}">
+      <div><img loading="lazy" src="{{ demo.image }}" alt=""><svg><use href="#play"/></svg></div>
+      <strong lang="en">{{ demo.title }}</strong><strong lang="zh">{{ demo.zh }}</strong><svg><use href="#out"/></svg>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section id="experience">
+  <div class="heading">
+    <h2 lang="en">Background</h2><h2 lang="zh">个人经历</h2>
+    <a class="more" href="/cv/"><span lang="en">Full CV</span><span lang="zh">完整履历</span><svg><use href="#arrow"/></svg></a>
+  </div>
+  {% include positions.html %}
+  <span class="anchor" id="education"></span><span class="anchor" id="honors"></span>
+  <div class="history"><span>2020 – 2024</span><div><h3 lang="en">Ocean University of China</h3><h3 lang="zh">中国海洋大学</h3>
+  <p lang="en">PhD in Computer Application Technology · Prof. Junyu Dong</p><p lang="zh">计算机应用技术博士 · 导师董军宇教授</p></div></div>
+</section>
