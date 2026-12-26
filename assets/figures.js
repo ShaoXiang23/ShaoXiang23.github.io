@@ -43,8 +43,8 @@
     ctx.lineWidth=1.15;
     for (const [a,b,c] of tris) {
       const light = Math.max(31,Math.min(84,54+a[2]*.32+(a[2]-b[2])*.72));
-      ctx.fillStyle='hsl(32 32% '+light+'%)';
-      ctx.strokeStyle='rgba(250,234,210,.55)';
+      ctx.fillStyle='hsl(222 60% '+light+'%)';
+      ctx.strokeStyle='rgba(225,237,255,.68)';
       ctx.beginPath();
       ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);
       ctx.closePath();ctx.fill();ctx.stroke();

@@ -1,6 +1,9 @@
 <div class="papers">
   {% for work in site.data.works %}
-  {% if page.section == 'publications' or work.selected %}
+  {% assign lead_author = work.authors | split: ', ' | first %}
+  {% assign include_work = false %}
+  {% if work.selected and lead_author == 'Shaoxiang Guo' %}{% assign include_work = true %}{% endif %}
+  {% if page.section == 'publications' or include_work %}
     {% if work.kind == "journal" %}{% assign entry = "article" %}{% assign venueKey = "journal" %}
     {% elsif work.kind == "conference" %}{% assign entry = "inproceedings" %}{% assign venueKey = "booktitle" %}
     {% else %}{% assign entry = "misc" %}{% assign venueKey = "howpublished" %}{% endif %}
@@ -8,11 +11,11 @@
       {% if page.section == 'home' %}
       <a href="{% if work.id == 'stereo' %}{{ work.url }}{% else %}{{ work.image }}{% endif %}" class="figure" data-id="{{ work.id }}" aria-label="View figure / 查看插图 · {{ work.short }} {{ work.year }}">
         <img src="{{ work.image }}" loading="lazy" alt="{{ work.caption | escape }}">
-        <span lang="en">{% if work.id == 'stereo' %}Related demo still · Explore 3D{% else %}View figure{% endif %} ↗</span>
-        <span lang="zh">{% if work.id == 'stereo' %}相关演示截图 · 三维交互{% else %}查看大图{% endif %} ↗</span>
+        <span lang="en">{% if work.id == 'stereo' %}Related demo · 3D illustration{% else %}View figure{% endif %} ↗</span>
+        <span lang="zh">{% if work.id == 'stereo' %}相关演示截图 · 三维示意{% else %}查看大图{% endif %} ↗</span>
         <template>{{ work.captioncn }}</template>
       </a>
-      <div>
+      <div class="paper-info">
       {% endif %}
       <div class="venue"><span>{{ work.short }}</span> {{ work.year }}
         {% if work.kind == 'abstract' %}<small lang="en">Abstract</small><small lang="zh">会议摘要</small>{% endif %}
@@ -25,6 +28,8 @@
         <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}</p>
         {% if work.id == 'alignment' %}<small lang="en">Shaoxiang Guo and Donald Risbridger contributed equally.</small><small lang="zh">郭少翔与 Donald Risbridger 为共同第一作者。</small>{% endif %}
         <div class="links">
+          {% if work.id == 'alignment' %}<a href="/#optics"><span lang="en">Compare beams</span><span lang="zh">对比光斑</span></a>{% endif %}
+          {% if work.id == 'cliphand' %}<a href="/#joints"><span lang="en">Explore joint order</span><span lang="zh">关节排序</span></a>{% endif %}
           {% if work.doi %}<a href="{{ work.url }}">DOI</a>{% endif %}
           {% if work.open %}<a href="{{ work.open }}"><span lang="en">Full text</span><span lang="zh">全文</span></a>{% endif %}
           {% if work.arxiv %}<a href="https://arxiv.org/abs/{{ work.arxiv }}">arXiv</a>{% endif %}

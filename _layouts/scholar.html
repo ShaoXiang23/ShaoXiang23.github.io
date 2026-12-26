@@ -10,23 +10,22 @@
   <meta property="og:image" content="{{ site.url }}/images/wechat1.png">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.svg?v=4" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
     const root = document.documentElement;
     root.classList.add('js');
     try {
-      root.dataset.theme = localStorage.getItem('sg-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       const language = new URLSearchParams(location.search).get('lang');
       if (language === 'zh' || language === 'en') localStorage.setItem('sg-lang', language);
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/scholar.css">
-  <script defer src="/assets/scholar.js"></script>
+  <link rel="stylesheet" href="/assets/scholar.css?v=4">
+  <script defer src="/assets/scholar.js?v=4"></script>
   {% if page.section == 'home' %}
-  <script defer src="/assets/figures.js"></script>
+  <script defer src="/assets/figures.js?v=4"></script>
   <script defer src="/assets/notes.js"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
@@ -38,21 +37,20 @@
 <body class="{{ page.section }}" id="top">
 {% include symbols.html %}
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
-<header class="header"><div class="wrap bar">
-  <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="31" height="31"><span lang="en">Shaoxiang Guo</span><span lang="zh">郭少翔</span></a>
-  <nav id="nav" aria-label="Main">
-    <a href="/" {% if page.section == 'home' %}aria-current="page"{% endif %}><span lang="en">About</span><span lang="zh">简介</span></a>
-    <a href="/#research"><span lang="en">Research</span><span lang="zh">研究</span></a>
-    <a href="/publications/" {% if page.section == 'publications' %}aria-current="page"{% endif %}><span lang="en">Publications</span><span lang="zh">论文</span></a>
-    <a href="/#demo"><span lang="en">Demos</span><span lang="zh">演示</span></a>
-    <a href="/cv/" {% if page.section == 'cv' %}aria-current="page"{% endif %}><span lang="en">CV</span><span lang="zh">履历</span></a>
-  </nav>
-  <div class="tools interactive">
-    <button id="lang" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span lang="zh">EN</span></button>
-    <button id="theme" aria-label="Switch theme / 切换明暗模式"><svg class="night"><use href="#moon"/></svg><svg class="day"><use href="#sun"/></svg></button>
-    <button id="hamburger" aria-label="Menu / 菜单" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+<header class="header">
+  <div class="wrap bar">
+    <button id="hamburger" class="interactive" aria-label="Menu / 菜单" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg><span lang="en">Menu</span><span lang="zh">菜单</span></button>
+    <nav id="nav" aria-label="Main">
+      <a href="/" {% if page.section == 'home' %}aria-current="page"{% endif %}><span lang="en">About</span><span lang="zh">简介</span></a>
+      <a href="/#publications"><span lang="en">Selected Papers</span><span lang="zh">代表论文</span></a>
+      <a href="/#research"><span lang="en">Experiments</span><span lang="zh">实验</span></a>
+      <a href="/#demo"><span lang="en">Demos</span><span lang="zh">演示</span></a>
+      <a href="/publications/" {% if page.section == 'publications' %}aria-current="page"{% endif %}><span lang="en">All Publications</span><span lang="zh">全部论文</span></a>
+      <a href="/cv/" {% if page.section == 'cv' %}aria-current="page"{% endif %}><span lang="en">CV</span><span lang="zh">履历</span></a>
+    </nav>
+    <button id="lang" class="interactive" aria-label="Switch language / 切换语言"><svg><use href="#globe"/></svg><span lang="en">中文</span><span lang="zh">English</span></button>
   </div>
-</div></header>
+</header>
 <main class="wrap" id="main">
 {% if page.section == 'home' %}
   {% include profile.html %}

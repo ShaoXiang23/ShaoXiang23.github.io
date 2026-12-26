@@ -1,6 +1,6 @@
 <section id="research">
   <span class="anchor" id="projects"></span>
-  <h2 lang="en">Inside the experiments</h2><h2 lang="zh">论文里的两个实验</h2>
+  <h2 lang="en">Experiments</h2><h2 lang="zh">实验与分析</h2>
   <article id="optics" class="note">
     <figure>
       <a class="bench" href="/images/resonator.jpg" aria-label="Laser resonator, full figure / 激光谐振腔原图"></a>
@@ -13,11 +13,11 @@
     </figure>
     <div>
       <div class="folio">01 &nbsp; / &nbsp; Pattern Recognition &nbsp; 2026</div>
-      <h3 lang="en">What changes when we rebuild the laser?</h3><h3 lang="zh">按同一张图纸，再搭一台激光器</h3>
-      <p lang="en">In Edinburgh, we collected over 6,000 images of a laser beam. Then we built a second resonator to the same design. The range of mirror settings that kept the beam stable had shifted.</p>
-      <p lang="zh">在爱丁堡，我们用第一台谐振腔采集了六千多张光斑图。接着，我们按相同的设计又搭了一台，发现能让光束保持稳定的镜面调节范围变了。</p>
-      <p lang="en">We tested the model on that second setup. Across 30 trials, the beam profiler reported a mean Gaussian fit confidence of 90.4% after alignment.</p>
-      <p lang="zh">我们把模型放到第二台装置上做了 30 次实验。对准后，光束分析仪给出的高斯拟合置信度平均为 90.4%。</p>
+      <h3 lang="en">Laser alignment across two resonators</h3><h3 lang="zh">同一设计下，两台谐振腔的差异</h3>
+      <p lang="en">We built two laser resonators in Edinburgh. Even though we used the same design, a mirror setting that gave us a stable beam on the first setup didn’t always work on the second.</p>
+      <p lang="zh">在爱丁堡，我们按同一套设计搭建了两台激光谐振腔。实验中我们发现，两台装置能维持光束稳定的镜面调节范围并不完全相同。</p>
+      <p lang="en">We trained on over 6,000 beam images from the first setup and ran 30 trials on the second. After alignment, the beam profiler measured a mean Gaussian fit confidence of 90.4%.</p>
+      <p lang="zh">我们用第一台装置采集的 6,000 多张光斑图像训练模型，在第二台上完成了 30 次对准实验。对准后，光束分析仪测得的高斯拟合置信度平均为 90.4%。</p>
       <div class="options interactive" role="group" aria-label="Select trial / 切换样例">
         <span lang="en">Example</span><span lang="zh">切换样例</span>
         {% for n in (1..4) %}<button data-trial="{{ n }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ n }}</button>{% endfor %}
@@ -33,8 +33,8 @@
     <div>
       <div class="folio">02 &nbsp; / &nbsp; ACM Multimedia &nbsp; 2023</div>
       <h3 lang="en">Which joint is closest to the camera?</h3><h3 lang="zh">哪个关节离镜头最近？</h3>
-      <p lang="en">Look at the hand holding the orange. The little finger is highest, but the thumb is closest. In CLIP-Hand3D we turned these relationships into sentences to teach a model about 3D pose.</p>
-      <p lang="zh">看看这只握着橙子的手。小指的关节在画面里最高，离镜头最近的却是拇指尖。我们把这些相对位置写成句子，让模型从文字中学习手的三维姿态。</p>
+      <p lang="en">Of the five points in this photo, the little finger joint (2) is highest and the thumb tip (1) is closest to the camera. Try switching axes to see how the order changes. We used sentences describing these orderings to train CLIP-Hand3D.</p>
+      <p lang="zh">图中标出的五个关节里，小指的近端指间关节（2）位置最高，拇指尖（1）离镜头最近。我们分别沿三个坐标轴给关节排序，再把这些相对位置写成文字，用于训练 CLIP-Hand3D。</p>
       <div class="options interactive" role="group" aria-label="Order joints by axis / 按坐标轴排序">
         <button data-axis="x" aria-pressed="false"><span lang="en">Left to right</span><span lang="zh">从左到右</span></button>
         <button data-axis="y" aria-pressed="false"><span lang="en">Top to bottom</span><span lang="zh">从上到下</span></button>

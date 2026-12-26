@@ -8,7 +8,6 @@
     document.title = zh() ? titleZh[document.body.className] : originalTitle;
     $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
     $('#lang').setAttribute('aria-label', zh() ? 'Switch to English' : '切换到中文');
-    $('#theme').setAttribute('aria-label', zh() ? '切换明暗模式' : 'Switch theme');
     $('#hamburger').setAttribute('aria-label', zh() ? '打开或收起菜单' : 'Toggle menu');
     for (const img of document.querySelectorAll('img[data-zh]')) {
       if (!img.dataset.en) img.dataset.en = img.alt;
@@ -22,10 +21,6 @@
   }
   localize();
   const save = (key, value) => { try { localStorage.setItem('sg-' + key, value) } catch {} };
-  $('#theme').onclick = () => {
-    doc.dataset.theme = doc.dataset.theme === 'dark' ? 'light' : 'dark';
-    save('theme', doc.dataset.theme);
-  };
   const toggle = $('#hamburger');
   const menu = (show) => {
     toggle.setAttribute('aria-expanded', String(show));
@@ -97,23 +92,22 @@
     };
     window.addEventListener('hashchange', preserveAnchor);
     preserveAnchor();
-    const markers = [$('#experience'), $('#research'), $('#publications'), $('#demo')];
+    const markers = [$('#publications'), $('#research'), $('#demo')];
     const navLinks = [...document.querySelectorAll('#nav a')];
     const markSection = () => {
       const active = markers.filter(m => m.getBoundingClientRect().top <= 125).pop();
       const id = active ? '#' + active.id : '';
       navLinks.forEach(a => {
-        if ((id === '#publications' && a.pathname === '/publications/') ||
-            (id === '#experience' && a.pathname === '/' && !a.hash) ||
-            (a.hash === id && a.pathname === '/')) a.setAttribute('aria-current', 'location');
+        if (a.hash === id && a.pathname === '/') a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
     };
     window.addEventListener('scroll', markSection, {passive:true});
+    window.addEventListener("resize", markSection);
     markSection();
   }
   $('#lang').onclick = () => {
-    const focus = [...document.querySelectorAll('main section, main .paper')].reverse().find(el => el.getBoundingClientRect().top <= 120);
+    const focus = [...document.querySelectorAll('main section, main .paper, .note')].reverse().find(el => el.getBoundingClientRect().top <= 120);
     const before = focus?.getBoundingClientRect().top;
     doc.lang = zh() ? 'en' : 'zh';
     document.dispatchEvent(new Event('languagechange'));

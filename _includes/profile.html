@@ -1,37 +1,42 @@
-<section class="hero" id="about">
-  <div class="intro">
-    <h1><span lang="en">Shaoxiang Guo <span class="han">郭少翔</span></span><span lang="zh">郭少翔 <span class="latin">Shaoxiang Guo</span></span></h1>
-    <p class="position" lang="en">Postdoctoral Researcher <span>at</span> <a href="https://www.zju.edu.cn/english/">Zhejiang University</a></p>
-    <p class="position" lang="zh"><a href="https://www.zju.edu.cn/">浙江大学</a> 信息与电子工程学院<span class="degree">博士后</span></p>
-    <p lang="en">I study multimodal learning, with a focus on audio and video. I work with <a href="https://person.zju.edu.cn/susanto">Prof.&nbsp;Susanto Rahardja</a> in Hangzhou.</p>
-    <p lang="zh">我目前在杭州从事多模态学习研究，主要关注音频和视频。合作导师是浙江大学求是讲席教授 <a href="https://person.zju.edu.cn/susanto">Susanto Rahardja</a>（<a href="https://ieeeaccess.ieee.org/editorial-team/susanto-rahardja/">新加坡工程院院士、IEEE Fellow</a>）。</p>
-    <p lang="en">Before moving to Hangzhou, I worked on <a href="#optics">laser alignment</a> at the National Robotarium in Edinburgh. I earned my PhD at Ocean University of China in Qingdao, where I studied <a href="#joints">3D hand pose</a>.</p>
-    <p lang="zh">来杭州之前，我在爱丁堡的英国国家机器人中心研究<a href="#optics">激光自动对准</a>。更早些时候，我在青岛的中国海洋大学读博，研究如何从一张照片里还原<a href="#joints">手的三维姿态</a>。</p>
+<div class="front">
+  <aside class="profile-rail" aria-label="Contact and profiles / 联系方式">
+    <figure class="portrait">
+      <img src="/images/wechat1.png" width="940" height="1117" fetchpriority="high" alt="Shaoxiang Guo in Edinburgh" data-zh="郭少翔在爱丁堡">
+    </figure>
     <div class="profiles">
-      <a class="primary" href="mailto:{{ site.author.email }}"><svg><use href="#mail"/></svg><span lang="en">Email</span><span lang="zh">邮件</span></a>
+      <a class="primary" href="mailto:{{ site.author.email }}"><svg><use href="#mail"/></svg><span class="address">{{ site.author.email }}</span><span class="short-email"><span lang="en">Email</span><span lang="zh">邮件</span></span></a>
       <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ"><svg><use href="#scholar"/></svg><span lang="en">Google Scholar</span><span lang="zh">谷歌学术</span></a>
       <a href="https://github.com/ShaoXiang23"><svg><use href="#github"/></svg>GitHub</a>
       <a href="{{ site.author.orcid }}"><svg><use href="#orcid"/></svg>ORCID</a>
+      <a class="cv-access" href="/cv/"><svg><use href="#cvdoc"/></svg><span lang="en">Curriculum vitae</span><span lang="zh">个人履历</span></a>
     </div>
+  </aside>
+  <div class="folio-content">
+    <section class="hero" id="about">
+      <div class="intro">
+        <h1><span lang="en">Shaoxiang Guo <span class="han">郭少翔</span></span><span lang="zh">郭少翔 <span class="latin">Shaoxiang Guo</span></span></h1>
+        <p class="position" lang="en">Postdoctoral Researcher <span>·</span> <a href="https://www.zju.edu.cn/english/">Zhejiang University</a></p>
+        <p class="position" lang="zh"><a href="https://www.zju.edu.cn/">浙江大学</a> 信息与电子工程学院<span class="degree">博士后</span></p>
+        <p lang="en">I work with <a href="https://person.zju.edu.cn/susanto">Prof. Susanto Rahardja</a> on multimodal learning, particularly audio and video.</p>
+        <p lang="zh">我主要从事音视频与多模态学习研究。</p>
+        <p lang="en">During my PhD at Ocean University of China, I studied how to estimate <a href="#joints">3D hand pose from a single image</a>. After graduating in 2024, I joined the National Robotarium in Edinburgh to work on <a href="#optics">automatic laser alignment</a>.</p>
+        <p lang="zh">在中国海洋大学攻读博士学位期间，我主要研究<a href="#joints">单目三维手部姿态估计</a>。2024 年毕业后，我前往爱丁堡，在英国国家机器人中心从事<a href="#optics">激光谐振腔自动对准</a>研究。</p>
+      </div>
+    </section>
+    {% include places.html %}
   </div>
-  <figure class="portrait">
-    <img src="/images/wechat1.png" width="940" height="1117" fetchpriority="high" alt="Shaoxiang Guo in Edinburgh" data-zh="郭少翔在爱丁堡">
-    <figcaption><span lang="en">Edinburgh, Scotland</span><span lang="zh">苏格兰 · 爱丁堡</span></figcaption>
-  </figure>
-</section>
-
-{% include places.html %}
-{% include notes.html %}
+</div>
 <section id="publications">
   <div class="heading">
-    <h2 lang="en">First-author papers</h2><h2 lang="zh">第一作者论文</h2>
+    <h2 lang="en">Selected Papers</h2><h2 lang="zh">代表论文</h2>
     <a class="more" href="/publications/"><span lang="en">All publications</span><span lang="zh">全部论文</span><svg><use href="#arrow"/></svg></a>
   </div>
   {% include papers.html %}
   {% include viewer.html %}
 </section>
+{% include notes.html %}
 <section id="demo">
-  <h2 lang="en">Research demos</h2><h2 lang="zh">研究演示</h2>
+  <h2 lang="en">Research Demos</h2><h2 lang="zh">研究演示</h2>
   <div class="videos">
     {% for demo in site.data.demos %}
     <a href="{{ demo.url }}">
@@ -41,3 +46,9 @@
     {% endfor %}
   </div>
 </section>
+  <details class="credits"><summary><span lang="en">Photographs &amp; credits</span><span lang="zh">照片与出处</span></summary>
+    <p><a href="https://commons.wikimedia.org/wiki/File:South_Gate_of_Zhejiang_University_Zijingang_Campus.jpg"><span lang="en">Zijingang Campus, South Gate</span><span lang="zh">浙江大学紫金港校区南门</span></a> · 星幻丶碎梦</p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Edinburgh_panorama_2014-07-06_%2802%29.jpg"><span lang="en">Edinburgh panorama</span><span lang="zh">爱丁堡全景</span></a> · Katie Chan</p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:从信号山旋转观景楼看中国海洋大学鱼山校区.jpg"><span lang="en">Yushan Campus from Signal Hill</span><span lang="zh">从信号山看中国海洋大学鱼山校区</span></a> · Sprt98</p>
+    <p><span lang="en">All three photographs are cropped for display. The original images and crops are available under</span><span lang="zh">三张照片均按页面比例裁切展示，原图和裁切画面均采用</span> <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </details>

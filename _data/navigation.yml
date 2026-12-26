@@ -1,9 +1,13 @@
 main:
-  - title: Research
+  - title: About
+    url: /
+  - title: Selected Papers
+    url: /#publications
+  - title: Experiments
     url: /#research
-  - title: Publications
-    url: /publications/
   - title: Demos
     url: /#demo
+  - title: All Publications
+    url: /publications/
   - title: CV
     url: /cv/
