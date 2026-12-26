@@ -81,7 +81,7 @@
       if (model && !ctx) return;
       e.preventDefault();
       const article = link.closest('article');
-      $('#figure-title').textContent = article.querySelector('h3').textContent;
+      $('#figure-title').textContent = article.querySelector('h3 [lang="' + (zh() ? 'zh' : 'en') + '"]').textContent;
       $('#caption').textContent = zh() ? link.querySelector('template').content.textContent : link.querySelector('img').alt;
       $('#original').hidden = $('#fullsize').hidden = model;
       $('#model').hidden = !model;

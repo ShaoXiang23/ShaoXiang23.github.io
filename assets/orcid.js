@@ -3,7 +3,7 @@
 (async () => {
   const box = document.querySelector('#updates');
   const normalize = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const titles = new Set(Array.from(document.querySelectorAll('.paper h3'), h=>normalize(h.textContent)));
+  const titles = new Set(Array.from(document.querySelectorAll('.paper h3 [lang=en]'), h=>normalize(h.textContent)));
   const dois = new Set(Array.from(document.querySelectorAll('a[href^="https://doi.org/"]'), a=>a.pathname.slice(1).toLowerCase()));
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5500);

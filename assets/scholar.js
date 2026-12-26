@@ -2,6 +2,21 @@
   const $ = (selector) => document.querySelector(selector);
   const doc = document.documentElement;
   const zh = () => doc.lang === 'zh';
+  const originalTitle = document.title;
+  const titleZh = {home:'郭少翔 · 浙江大学', publications:'论文与学术成果 · 郭少翔', cv:'个人履历 · 郭少翔', missing:'页面未找到 · 郭少翔'};
+  function localize() {
+    document.title = zh() ? titleZh[document.body.className] : originalTitle;
+    $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
+    $('#lang').setAttribute('aria-label', zh() ? 'Switch to English' : '切换到中文');
+    $('#theme').setAttribute('aria-label', zh() ? '切换明暗模式' : 'Switch theme');
+    $('#hamburger').setAttribute('aria-label', zh() ? '打开或收起菜单' : 'Toggle menu');
+    for (const figure of document.querySelectorAll('.figure')) {
+      const img = figure.querySelector('img');
+      if (!img.dataset.en) img.dataset.en = img.alt;
+      img.alt = zh() ? figure.querySelector('template').content.textContent : img.dataset.en;
+    }
+  }
+  localize();
   const save = (key, value) => { try { localStorage.setItem('sg-' + key, value) } catch {} };
   $('#theme').onclick = () => {
     doc.dataset.theme = doc.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -78,13 +93,15 @@
     };
     window.addEventListener('hashchange', preserveAnchor);
     preserveAnchor();
-    const markers = [$('#research'), $('#demo')];
+    const markers = [$('#research'), $('#publications'), $('#demo'), $('#experience')];
     const navLinks = [...document.querySelectorAll('#nav a')];
     const markSection = () => {
       const active = markers.filter(m => m.getBoundingClientRect().top <= 125).pop();
       const id = active ? '#' + active.id : '';
       navLinks.forEach(a => {
-        if (a.hash === id && a.pathname === '/') a.setAttribute('aria-current', 'location');
+        if ((id === '#publications' && a.pathname === '/publications/') ||
+            (id === '#experience' && a.pathname === '/cv/') ||
+            (a.hash === id && a.pathname === '/')) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
     };
@@ -92,9 +109,19 @@
     markSection();
   }
   $('#lang').onclick = () => {
+    const focus = [...document.querySelectorAll('main section, main .paper')].reverse().find(el => el.getBoundingClientRect().top <= 120);
+    const before = focus?.getBoundingClientRect().top;
     doc.lang = zh() ? 'en' : 'zh';
     save('lang', doc.lang);
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', doc.lang);
+      history.replaceState(null, '', url);
+    }
+    localize();
     filter();
-
+    if (focus && !focus.hidden && window.scrollY > 100) {
+      window.scrollBy({top:focus.getBoundingClientRect().top - before, behavior:'instant'});
+    }
   };
 })();

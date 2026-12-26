@@ -227,3 +227,17 @@ dialog .heading:first-child{position:sticky;top:0;z-index:1;background:var(--pap
   .cv .cvworks .venue{display:block}
   .cv .cvworks .venue span{display:block}
 }
+
+.original-title[lang=zh]{font-size:14px;line-height:1.52;margin:6px 0 0;color:var(--soft);letter-spacing:0}
+[lang=zh] h3 span[lang=zh]{letter-spacing:.005em}
+.intro p[lang=zh],.history p[lang=zh]{text-wrap:pretty}
+.intro a:not(.primary),.history a{font-weight:550}
+.history p[lang=zh] a,.intro p[lang=zh]:not(.position) a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--blue) 45%,transparent);text-underline-offset:4px}
+.history p[lang=zh] a:hover,.intro p[lang=zh]:not(.position) a:hover{color:var(--blue)}
+@media print{
+  .cv .original-title{display:none}
+  html[lang=zh] .cv .paper h3 span[lang=zh]{display:none!important}
+  html[lang=zh] .cv .paper h3 span[lang=en]{display:inline!important}
+  .cv #experience .history,.cv #education .history{padding:7pt 0}
+  .cv .history p[lang=zh]{font-size:10pt!important;line-height:1.55!important}
+}

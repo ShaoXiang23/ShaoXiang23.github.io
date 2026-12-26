@@ -19,7 +19,8 @@
         {% if work.kind == 'preprint' %}<small lang="en">Preprint</small><small lang="zh">预印本</small>{% endif %}
       </div>
       {% unless page.section == 'home' %}<div>{% endunless %}
-        <h3><a href="{{ work.url }}">{{ work.title | escape }} <svg><use href="#out"/></svg></a></h3>
+        <h3><a href="{{ work.url }}"><span lang="en">{{ work.title | escape }}</span><span lang="zh">{{ work.title_zh | escape }}</span> <svg><use href="#out"/></svg></a></h3>
+        <p class="original-title" lang="zh">{{ work.title | escape }}</p>
         {% if page.section == 'home' %}<p class="abstract" lang="en">{{ work.intro | escape }}</p><p class="abstract" lang="zh">{{ work.cn | escape }}</p>{% endif %}
         <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}</p>
         {% if work.id == 'alignment' %}<small lang="en">Shaoxiang Guo and Donald Risbridger contributed equally.</small><small lang="zh">郭少翔与 Donald Risbridger 为共同第一作者。</small>{% endif %}

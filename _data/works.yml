@@ -18,6 +18,7 @@
   cn: "我们在实验室搭建的激光谐振腔上采集了 6,000 多张光斑图像。给定当前光斑和目标光斑，模型先估计光阑孔径、输出镜位置和两个角度的调整量，再逐步修正偏差。"
   caption: "Two beam profiles feed a coarse estimate and a second stage that refines four control settings."
   captioncn: "两张光斑图像经过粗估计和残差修正，得到四个调节量。"
+  title_zh: "用于激光谐振腔自动对准的两阶段学习框架与光斑图像数据集"
 
 - id: "stereo"
   short: "Knowledge-Based Systems"
@@ -36,6 +37,7 @@
   cn: "训练时，我们为虚拟的第二个视角生成特征，并与原视角匹配来学习深度。推理时，只需一张 RGB 图像，就能恢复手部网格及其相对相机的位置。"
   caption: "Geometric illustration. Drag the slider to see how finger spacing changes with the viewpoint."
   captioncn: "三维几何示意。拖动滑块改变视角，观察手指在画面中相对位置的变化。"
+  title_zh: "基于伪立体感知的单目手部网格重建与相机空间定位"
 
 - id: "ilas"
   short: "ILAS"
@@ -45,6 +47,7 @@
   title: "Human-Inspired Autonomous Optical System Alignment"
   authors: "Donald Risbridger, Shaoxiang Guo, Ildar Rakhmatulin, David Robb, Mike Chantler, Mustafa Suphi Erden, Xianwen Kong, Matthew Jan Daniel Esser, Richard Carter"
   url: "https://researchportal.hw.ac.uk/en/publications/human-inspired-autonomous-optical-system-alignment/"
+  title_zh: "借鉴人工操作的光学系统自主对准"
 
 - id: "gaitcycle"
   short: "IIKI"
@@ -56,6 +59,7 @@
   doi: "10.1109/iiki65561.2024.00042"
   page: "199-203"
   url: "https://doi.org/10.1109/iiki65561.2024.00042"
+  title_zh: "基于深度相机测量的步态周期分析算法"
 
 - id: "actionunits"
   short: "IIKI"
@@ -67,6 +71,7 @@
   doi: "10.1109/iiki65561.2024.00050"
   page: "248-253"
   url: "https://doi.org/10.1109/iiki65561.2024.00050"
+  title_zh: "面部动作单元强度估计中的多头注意力与动态语义图卷积"
 
 - id: "zipgait"
   short: "arXiv"
@@ -76,6 +81,7 @@
   title: "ZipGait: Bridging Skeleton and Silhouette with Diffusion Model for Advancing Gait Recognition"
   authors: "Fanxu Min, Qing Cai, Shaoxiang Guo, Yang Yu, Hao Fan, Junyu Dong"
   url: "https://arxiv.org/abs/2408.12111"
+  title_zh: "ZipGait：用扩散模型连接骨架与轮廓，提升步态识别性能"
 
 - id: "gaitma"
   short: "ICME"
@@ -88,6 +94,7 @@
   page: "1-6"
   arxiv: "2407.14812"
   url: "https://doi.org/10.1109/icme57554.2024.10688115"
+  title_zh: "GaitMA：面向步态识别的姿态引导多模态特征融合"
 
 - id: "cliphand"
   short: "ACM Multimedia"
@@ -107,6 +114,7 @@
   cn: "我们把关节从左到右、从上到下、从近到远的排列顺序写成文字，用它来指导图像编码器的训练。公开仓库提供了演示和 FreiHAND 评估代码。"
   caption: "The same five joints appear in different orders from left to right, top to bottom and near to far."
   captioncn: "同一组关节在左右、上下、远近三个方向有不同的排列顺序。"
+  title_zh: "CLIP-Hand3D：利用上下文感知提示估计三维手部姿态"
 
 - id: "multitask"
   short: "IEEE SWC"
@@ -118,6 +126,7 @@
   doi: "10.1109/swc57546.2023.10448989"
   page: "1-8"
   url: "https://doi.org/10.1109/swc57546.2023.10448989"
+  title_zh: "从 RGB 图像估计三维手部姿态的多任务交互机制"
 
 - id: "vit"
   short: "IEEE TIM"
@@ -130,6 +139,7 @@
   page: "1-17"
   volume: "72"
   url: "https://doi.org/10.1109/tim.2022.3220290"
+  title_zh: "利用多任务 ViT-SIFT 融合检测透光表面并识别材质"
 
 - id: "feature"
   short: "IEEE TCSVT"
@@ -149,6 +159,7 @@
   cn: "我们设计了 Feature Chat Block，用图卷积联系相邻关节，用注意力建模远距离关节之间的关系，再让单个关节的特征与整只手的骨架特征交互。"
   caption: "Feature maps preserve information beyond the peaks of the joint heatmaps."
   captioncn: "除了关节热图上的峰值，图像特征里还保留了其他姿态线索。"
+  title_zh: "基于特征交互模块的单目 RGB 三维手部姿态估计"
 
 - id: "gaze"
   short: "ICIVC"
@@ -160,6 +171,7 @@
   doi: "10.1109/icivc55077.2022.9886734"
   page: "713-717"
   url: "https://doi.org/10.1109/icivc55077.2022.9886734"
+  title_zh: "用于全脸三维视线估计的残差注意力编码器–解码器网络"
 
 - id: "convlstm"
   short: "ICIVC"
@@ -171,6 +183,7 @@
   doi: "10.1109/icivc52351.2021.9526948"
   page: "55-60"
   url: "https://doi.org/10.1109/icivc52351.2021.9526948"
+  title_zh: "基于 ConvLSTM 帧特征的监控视频暴力行为检测"
 
 - id: "lambertian"
   short: "IEEE TIM"
@@ -184,6 +197,7 @@
   volume: "70"
   arxiv: "2107.07192"
   url: "https://doi.org/10.1109/tim.2021.3096282"
+  title_zh: "将朗伯先验引入表面法线测量"
 
 - id: "graph"
   short: "IEEE TCSVT"
@@ -203,6 +217,7 @@
   cn: "一路通过图网络从多尺度图像特征估计手部姿态，另一路利用二维关节关系和三维几何约束进行自监督学习。两路估计的平均值是最终的三维姿态。"
   caption: "Two examples progress from a photograph and 2D joints to an intermediate and final 3D pose."
   captioncn: "两组样例展示了从输入图像、二维关节到中间和最终三维姿态的过程。"
+  title_zh: "结合自监督模块与图卷积网络的单目 RGB 三维手部姿态估计"
 
 - id: "eddy"
   short: "iCAST"
@@ -214,3 +229,4 @@
   doi: "10.1109/icast51195.2020.9319490"
   page: "1-6"
   url: "https://doi.org/10.1109/icast51195.2020.9319490"
+  title_zh: "利用高分辨率网络检测海洋中尺度涡旋"

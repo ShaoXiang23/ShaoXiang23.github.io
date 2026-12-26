@@ -17,6 +17,8 @@
     root.classList.add('js');
     try {
       root.dataset.theme = localStorage.getItem('sg-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const language = new URLSearchParams(location.search).get('lang');
+      if (language === 'zh' || language === 'en') localStorage.setItem('sg-lang', language);
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
@@ -33,7 +35,7 @@
 </head>
 <body class="{{ page.section }}" id="top">
 {% include symbols.html %}
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
 <header class="header"><div class="wrap bar">
   <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="31" height="31">Shaoxiang Guo</a>
   <nav id="nav" aria-label="Main">
@@ -57,7 +59,7 @@
 {% elsif page.section == 'cv' %}
   {% include resume.html %}
 {% else %}
-  <section><h1>404</h1><a class="more" href="/">Return to Shaoxiang Guo’s homepage <svg><use href="#arrow"/></svg></a></section>
+  <section><h1>404</h1><a class="more" href="/"><span lang="en">Return to Shaoxiang Guo’s homepage</span><span lang="zh">返回郭少翔的主页</span> <svg><use href="#arrow"/></svg></a></section>
 {% endif %}
 </main>
 <footer id="contact" class="wrap">
