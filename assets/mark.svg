@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
- <g fill="none" stroke="#315cff" stroke-linecap="round" stroke-width="4.4">
- <path d="M4 18v7M12 10v22M20 4v22M28 10v25M36 15v8"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="1" y="1" width="62" height="62" rx="6" fill="#a33829"/>
+  <text x="32" y="50" fill="#fff9ed" text-anchor="middle" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif" font-size="51" font-weight="bold">郭</text>
 </svg>

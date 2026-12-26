@@ -22,7 +22,7 @@
       const ids = work['external-ids']?.['external-id'] || [];
       const doi = ids.find(x => x['external-id-type'] === 'doi' && x['external-id-relationship'] === 'self')?.['external-id-value']?.toLowerCase();
       if (!title || !/^10\.\d{4,9}\/[-._()/:a-z0-9]+$/.test(doi) || !/^\d{4}$/.test(year)) continue;
-      if (dois.has(doi) || titles.has(normalize(title)) || /diari[sz]ation|speaker|speech|说话人/i.test(title)) continue;
+      if (dois.has(doi) || titles.has(normalize(title)) || !/\b(hand|gait|optics|laser|gesture|mesh|face|photometric|resonator)\b/i.test(title)) continue;
       if (Number(year)<2026 || Number(year)>new Date().getFullYear()+1) continue;
       const link = document.createElement('a');
       link.href = 'https://doi.org/' + doi;

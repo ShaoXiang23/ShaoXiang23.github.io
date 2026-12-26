@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Shaoxiang Guo"
 title_separator          : "-"
 name                     : &name "Shaoxiang Guo (郭少翔)"
-description              : &description "Shaoxiang Guo (郭少翔) · Postdoctoral researcher at Zhejiang University working on audio-visual speaker diarization, 3D vision and optical alignment."
+description              : &description "Shaoxiang Guo (郭少翔) · Postdoctoral researcher at Zhejiang University studying multimodal learning, with a focus on audio and video."
 url                      : "https://shaoxiang23.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "ShaoXiang23/ShaoXiang23.github.io"
@@ -83,7 +83,7 @@ analytics:
 author:
   name             : "Shaoxiang Guo (郭少翔)"
   avatar           : "wechat1.png"
-  bio              : "Postdoctoral researcher at Zhejiang University. Audio-visual speaker diarization, 3D vision and optical alignment."
+  bio              : "Postdoctoral researcher at Zhejiang University. Multimodal learning, audio and video."
   location         : "Hangzhou, China"
   employer         : 
   pubmed           : 

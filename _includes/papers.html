@@ -6,10 +6,10 @@
     {% else %}{% assign entry = "misc" %}{% assign venueKey = "howpublished" %}{% endif %}
     <article id="{{ work.id }}" class="paper" data-kind="{{ work.kind }}">
       {% if page.section == 'home' %}
-      <a href="{{ work.image }}" class="figure" data-id="{{ work.id }}" aria-label="View figure / 查看插图 · {{ work.short }} {{ work.year }}">
+      <a href="{% if work.id == 'stereo' %}{{ work.url }}{% else %}{{ work.image }}{% endif %}" class="figure" data-id="{{ work.id }}" aria-label="View figure / 查看插图 · {{ work.short }} {{ work.year }}">
         <img src="{{ work.image }}" loading="lazy" alt="{{ work.caption | escape }}">
-        <span lang="en">{% if work.id == 'stereo' %}Explore 3D{% else %}View figure{% endif %} ↗</span>
-        <span lang="zh">{% if work.id == 'stereo' %}三维交互{% else %}查看大图{% endif %} ↗</span>
+        <span lang="en">{% if work.id == 'stereo' %}Related demo still · Explore 3D{% else %}View figure{% endif %} ↗</span>
+        <span lang="zh">{% if work.id == 'stereo' %}相关演示截图 · 三维交互{% else %}查看大图{% endif %} ↗</span>
         <template>{{ work.captioncn }}</template>
       </a>
       <div>

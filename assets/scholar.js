@@ -10,6 +10,10 @@
     $('#lang').setAttribute('aria-label', zh() ? 'Switch to English' : '切换到中文');
     $('#theme').setAttribute('aria-label', zh() ? '切换明暗模式' : 'Switch theme');
     $('#hamburger').setAttribute('aria-label', zh() ? '打开或收起菜单' : 'Toggle menu');
+    for (const img of document.querySelectorAll('img[data-zh]')) {
+      if (!img.dataset.en) img.dataset.en = img.alt;
+      img.alt = zh() ? img.dataset.zh : img.dataset.en;
+    }
     for (const figure of document.querySelectorAll('.figure')) {
       const img = figure.querySelector('img');
       if (!img.dataset.en) img.dataset.en = img.alt;
@@ -93,14 +97,14 @@
     };
     window.addEventListener('hashchange', preserveAnchor);
     preserveAnchor();
-    const markers = [$('#research'), $('#publications'), $('#demo'), $('#experience')];
+    const markers = [$('#experience'), $('#research'), $('#publications'), $('#demo')];
     const navLinks = [...document.querySelectorAll('#nav a')];
     const markSection = () => {
       const active = markers.filter(m => m.getBoundingClientRect().top <= 125).pop();
       const id = active ? '#' + active.id : '';
       navLinks.forEach(a => {
         if ((id === '#publications' && a.pathname === '/publications/') ||
-            (id === '#experience' && a.pathname === '/cv/') ||
+            (id === '#experience' && a.pathname === '/' && !a.hash) ||
             (a.hash === id && a.pathname === '/')) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
@@ -112,6 +116,7 @@
     const focus = [...document.querySelectorAll('main section, main .paper')].reverse().find(el => el.getBoundingClientRect().top <= 120);
     const before = focus?.getBoundingClientRect().top;
     doc.lang = zh() ? 'en' : 'zh';
+    document.dispatchEvent(new Event('languagechange'));
     save('lang', doc.lang);
     const url = new URL(location.href);
     if (url.searchParams.has('lang')) {

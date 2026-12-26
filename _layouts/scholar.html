@@ -11,6 +11,7 @@
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
     const root = document.documentElement;
@@ -26,6 +27,7 @@
   <script defer src="/assets/scholar.js"></script>
   {% if page.section == 'home' %}
   <script defer src="/assets/figures.js"></script>
+  <script defer src="/assets/notes.js"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
   </script>
@@ -37,7 +39,7 @@
 {% include symbols.html %}
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
 <header class="header"><div class="wrap bar">
-  <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="31" height="31">Shaoxiang Guo</a>
+  <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="31" height="31"><span lang="en">Shaoxiang Guo</span><span lang="zh">郭少翔</span></a>
   <nav id="nav" aria-label="Main">
     <a href="/" {% if page.section == 'home' %}aria-current="page"{% endif %}><span lang="en">About</span><span lang="zh">简介</span></a>
     <a href="/#research"><span lang="en">Research</span><span lang="zh">研究</span></a>

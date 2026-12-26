@@ -1,0 +1,47 @@
+<section id="research">
+  <span class="anchor" id="projects"></span>
+  <h2 lang="en">Inside the experiments</h2><h2 lang="zh">论文里的两个实验</h2>
+  <article id="optics" class="note">
+    <figure>
+      <a class="bench" href="/images/resonator.jpg" aria-label="Laser resonator, full figure / 激光谐振腔原图"></a>
+      <div class="readings" data-row="1">
+        <div><div class="sample before"></div><span lang="en">Input</span><span lang="zh">对准前</span></div>
+        <div><div class="sample after"></div><span lang="en">Aligned</span><span lang="zh">对准后</span></div>
+        <div><div class="sample fit"></div><span lang="en">Gaussian fit</span><span lang="zh">高斯拟合</span></div>
+      </div>
+      <figcaption><a href="/images/resonator.jpg"><span lang="en">Fig. 10, details</span><span lang="zh">图 10 局部</span> ↗</a> · <a href="https://doi.org/10.1016/j.patcog.2026.113145">Guo, Risbridger et al.</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+    </figure>
+    <div>
+      <div class="folio">01 &nbsp; / &nbsp; Pattern Recognition &nbsp; 2026</div>
+      <h3 lang="en">What changes when we rebuild the laser?</h3><h3 lang="zh">按同一张图纸，再搭一台激光器</h3>
+      <p lang="en">In Edinburgh, we collected over 6,000 images of a laser beam. Then we built a second resonator to the same design. The range of mirror settings that kept the beam stable had shifted.</p>
+      <p lang="zh">在爱丁堡，我们用第一台谐振腔采集了六千多张光斑图。接着，我们按相同的设计又搭了一台，发现能让光束保持稳定的镜面调节范围变了。</p>
+      <p lang="en">We tested the model on that second setup. Across 30 trials, the beam profiler reported a mean Gaussian fit confidence of 90.4% after alignment.</p>
+      <p lang="zh">我们把模型放到第二台装置上做了 30 次实验。对准后，光束分析仪给出的高斯拟合置信度平均为 90.4%。</p>
+      <div class="options interactive" role="group" aria-label="Select trial / 切换样例">
+        <span lang="en">Example</span><span lang="zh">切换样例</span>
+        {% for n in (1..4) %}<button data-trial="{{ n }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ n }}</button>{% endfor %}
+      </div>
+      <div class="links"><a href="#alignment"><span lang="en">Paper</span><span lang="zh">论文</span> ↓</a><a href="https://www.youtube.com/watch?v=Y2_CL1JyBng"><span lang="en">Watch the experiment</span><span lang="zh">实机演示</span> ↗</a></div>
+    </div>
+  </article>
+  <article id="joints" class="note">
+    <figure>
+      <a class="orange" href="/images/paper3.png"><img src="/images/paper3.png" alt="Hand holding an orange with five numbered joints" data-zh="手握橙子的照片和五个编号的关节" loading="lazy"></a>
+      <figcaption><a href="https://arxiv.org/pdf/2309.16140#page=2"><span lang="en">Fig. 2, detail</span><span lang="zh">图 2 局部</span> ↗</a> · Guo et al. · CLIP-Hand3D</figcaption>
+    </figure>
+    <div>
+      <div class="folio">02 &nbsp; / &nbsp; ACM Multimedia &nbsp; 2023</div>
+      <h3 lang="en">Which joint is closest to the camera?</h3><h3 lang="zh">哪个关节离镜头最近？</h3>
+      <p lang="en">Look at the hand holding the orange. The little finger is highest, but the thumb is closest. In CLIP-Hand3D we turned these relationships into sentences to teach a model about 3D pose.</p>
+      <p lang="zh">看看这只握着橙子的手。小指的关节在画面里最高，离镜头最近的却是拇指尖。我们把这些相对位置写成句子，让模型从文字中学习手的三维姿态。</p>
+      <div class="options interactive" role="group" aria-label="Order joints by axis / 按坐标轴排序">
+        <button data-axis="x" aria-pressed="false"><span lang="en">Left to right</span><span lang="zh">从左到右</span></button>
+        <button data-axis="y" aria-pressed="false"><span lang="en">Top to bottom</span><span lang="zh">从上到下</span></button>
+        <button data-axis="z" aria-pressed="true"><span lang="en">Near to far</span><span lang="zh">从近到远</span></button>
+      </div>
+      <div class="joint-order interactive" aria-live="polite"></div>
+      <div class="links"><a href="#cliphand"><span lang="en">Paper</span><span lang="zh">论文</span> ↓</a><a href="https://github.com/ShaoXiang23/CLIP_Hand_Demo"><span lang="en">Demo &amp; code</span><span lang="zh">演示与代码</span> ↗</a></div>
+    </div>
+  </article>
+</section>

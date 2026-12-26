@@ -32,7 +32,7 @@
   volume: "339"
   selected: true
   url: "https://doi.org/10.1016/j.knosys.2026.115583"
-  image: "/assets/hand.svg"
+  image: "/images/demo2.png"
   intro: "During training, we generate features for a virtual second camera and match them to the original view to learn depth. At inference, the model recovers the hand mesh and its position relative to the camera from one RGB image."
   cn: "训练时，我们为虚拟的第二个视角生成特征，并与原视角匹配来学习深度。推理时，只需一张 RGB 图像，就能恢复手部网格及其相对相机的位置。"
   caption: "Geometric illustration. Drag the slider to see how finger spacing changes with the viewpoint."
