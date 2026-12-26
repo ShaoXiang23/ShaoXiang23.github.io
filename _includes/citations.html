@@ -1,0 +1,16 @@
+{% for work in site.data.works %}
+  {% assign category = 'other' %}
+  {% if work.kind == 'abstract' or work.kind == 'preprint' %}{% assign category = 'additional' %}
+  {% elsif work.selected %}{% assign category = 'lead' %}{% endif %}
+  {% if group == category %}
+  <article class="citation" id="{{ work.id }}">
+    <div class="refdate">{{ work.year }}{% if work.kind == 'abstract' %}<span lang="en">Abstract</span><span lang="zh">会议摘要</span>{% elsif work.kind == 'preprint' %}<span lang="en">Preprint</span><span lang="zh">预印本</span>{% endif %}</div>
+    <div>
+      <h3><a href="{{ work.url }}">{{ work.title | escape }}</a></h3>
+      <p class="authors">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}{% if work.id == 'alignment' %}<span lang="en"> · Equal first authorship with Donald Risbridger</span><span lang="zh"> · 与 Donald Risbridger 共同第一作者</span>{% endif %}</p>
+      <p class="source">{% if work.kind == 'journal' or work.kind == 'conference' %}<i class="longvenue">{{ work.venue | escape }}</i><i class="shortvenue">{{ work.short | escape }}</i>{% else %}<i>{{ work.venue | escape }}</i>{% endif %}{% if work.volume %} {{ work.volume }}{% if work.issue %}({{ work.issue }}){% endif %}{% endif %}{% if work.page %}, {{ work.page | replace: '-', '–' }}{% endif %}{% if work.doi %} · <a href="{{ work.url }}">doi.org/{{ work.doi }}</a>{% endif %}</p>
+      {% if group == 'lead' %}<p class="insight" lang="en">{{ work.intro | escape }}</p><p class="insight" lang="zh">{{ work.cn | escape }}</p>{% endif %}
+    </div>
+  </article>
+  {% endif %}
+{% endfor %}

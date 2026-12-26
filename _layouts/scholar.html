@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ site.url }}{% if page.section == 'photos' %}/images/hangzhou/causeway-860.jpg{% else %}/images/wechat1.png{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg?v=5" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.svg?v=6" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
@@ -22,19 +22,22 @@
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/scholar.css?v=5">
-  <link rel="stylesheet" href="/assets/showcase.css?v=5">
-  <script defer src="/assets/scholar.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/scholar.css?v=6">
+  <link rel="stylesheet" href="/assets/showcase.css?v=6">
+  {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=6">{% endif %}
+  <link rel="stylesheet" href="/assets/lakeside.css?v=6" media="screen">
+  <script defer src="/assets/scholar.js?v=6"></script>
+  <script defer src="/assets/lakeside.js?v=6"></script>
   {% if page.section == 'home' %}
-  <script defer src="/assets/figures.js?v=5"></script>
-  <script defer src="/assets/notes.js?v=5"></script>
+  <script defer src="/assets/figures.js?v=6"></script>
+  <script defer src="/assets/notes.js?v=6"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
   </script>
   {% elsif page.section == 'publications' %}
   <script defer src="/assets/orcid.js"></script>
   {% elsif page.section == 'photos' %}
-  <script defer src="/assets/photos.js?v=5"></script>
+  <script defer src="/assets/photos.js?v=6"></script>
   {% endif %}
 </head>
 <body class="{{ page.section }}" id="top">
@@ -70,7 +73,7 @@
 </main>
 <footer id="contact" class="wrap">
  <div><strong>Shaoxiang Guo · 郭少翔</strong><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div>
- <div><a href="{{ site.author.researchgate }}">ResearchGate</a><a href="{{ site.author.orcid }}">ORCID</a><a href="https://github.com/ShaoXiang23">GitHub</a>
+ <div><a id="visits" href="https://hits.sh/shaoxiang23.github.io/" rel="external noreferrer" hidden><span lang="zh">本站浏览量</span><span lang="en">Page views</span><img alt="Hits.sh" height="20" referrerpolicy="no-referrer"></a><a href="{{ site.author.researchgate }}">ResearchGate</a><a href="{{ site.author.orcid }}">ORCID</a><a href="https://github.com/ShaoXiang23">GitHub</a>
  <a href="#top" aria-label="Back to top / 返回顶部">↑</a></div>
 </footer>
 </body>

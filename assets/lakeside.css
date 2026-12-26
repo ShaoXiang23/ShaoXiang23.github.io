@@ -1,0 +1,113 @@
+/* Blue section dividers and a full-width wash behind the films. */
+:root{--rule:#d5e0f1;--wash:#f5f8fe;--line:#e0e6f0}
+.reading-line{height:2px;position:absolute;bottom:-1px;left:0;width:100%;background:#567dc0;transform-origin:left;pointer-events:none}
+.home #publications,.home #demo,.home .afterword{position:relative}
+.home #demo{isolation:isolate;border:none}
+.home #demo:before{content:"";position:absolute;z-index:-1;inset:0;box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax);background:var(--wash)}
+.home #publications:before,.home #demo:after,.home .afterword:before,.cv .dossier+.dossier:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,#5274b7 0 56px,#c7d6f0 56px 118px,var(--rule) 118px,transparent)}
+.home .afterword,.colleagues,.cv .dossier+.dossier{border:0}
+.home #publications{padding-top:35px}
+.home #demo{padding-block:40px 46px}
+.home .afterword section{padding-top:38px}
+.home .afterword .album{padding-left:0}
+.home .programme{border-color:#cdd9ed}
+.home .programme [aria-pressed=true]{background:rgba(255,255,255,.88)}
+.home .programme button:hover{background:#fff}
+.colleagues{padding:0 2px}
+.colleagues summary{font-size:15px}
+.cv .dossier+.dossier{position:relative}
+.cv .dossier section+section,.collection+.collection{border-color:var(--rule)}
+.cv .dossier h2,.photos .collection i{color:#28467c}
+.cv .cv-research{background:var(--wash);box-shadow:0 0 0 100vmax var(--wash);clip-path:inset(0 -100vmax);padding:24px 0}
+.cv .cv-research h2{margin-bottom:10px}
+.cv .cv-research p{max-width:112ch}
+.publications .paper .venue>span,.cv .refdate{color:#35558e}
+#visits{display:inline-flex;align-items:center;gap:8px}
+#visits img{height:19px;width:auto;border-radius:2px}
+footer>div{flex-wrap:wrap}
+footer.wrap{flex-wrap:wrap;row-gap:12px}
+
+/* The time and date share the title space at wide widths. */
+.folio-content{position:relative}
+.almanac{display:flex;align-items:center;justify-content:flex-end;gap:10px;position:absolute;top:0;right:0;line-height:1.38}
+.west-lake{color:#6887af;stroke:none;fill:none;width:clamp(133px,13.6vw,235px);height:auto;stroke-width:1;overflow:visible;pointer-events:none}
+.west-lake .moon,.night .west-lake .sun{display:none}
+.night .west-lake .moon{display:block}
+.night .west-lake{color:#536e9d}
+.local-info{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.clock-line,.date-toggle{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.clock-line{font-weight:600;color:#354c70;font-variant-numeric:tabular-nums}
+#clock{color:var(--ink)}
+.forecast{font-size:13px;font-weight:470;border-left:1px solid #c4d1e5;padding-left:8px;margin-left:2px}
+.date-toggle{color:#485773;padding:2px 0;font-size:13.5px}
+.date-toggle:hover,.calendar-bottom button:hover{color:var(--link)}
+.date-toggle svg{width:15px;height:15px}
+.date-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.weather-credit{font-size:11px;line-height:1.35;white-space:nowrap;color:#5c6c83}
+.weather-credit a{color:inherit}
+#calendar{width:min(350px,92vw);border-radius:9px;padding:16px 19px 10px;color:#374966;font-size:15px;box-shadow:0 12px 60px #10234926}
+#calendar::backdrop{background:#18335936;backdrop-filter:blur(2px)}
+.calendar-title,.calendar-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calendar-title strong{font-size:18px;font-weight:650}
+.calendar-title button{font:24px/1 Georgia;width:40px;height:38px;border-radius:4px;color:#2e54a2}
+.calendar-title button:hover{background:var(--wash)}
+#calendar table{table-layout:fixed;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:center}
+#calendar th{height:36px;font-weight:500;color:var(--soft);font-size:13px}
+#calendar td{padding:0;height:39px}
+#calendar td[aria-current]{color:white;background:radial-gradient(circle at center,#3b5ba5 16px,transparent 17px)}
+.calendar-bottom{border-top:1px solid var(--line);margin-top:10px;padding-top:5px}
+.calendar-bottom button{color:var(--link);font-size:14px;padding:8px 0}
+.calendar-bottom>span{color:var(--soft);font-size:12px}
+@media(min-width:1001px){
+ .almanac{max-width:calc(100% - clamp(403px,35vw,580px))}
+ .west-lake{min-width:0;flex-shrink:1}
+ .local-info{flex:none}
+}
+@media(min-width:1001px) and (max-width:1230px){
+ html[lang=en] .sky{display:none}
+
+ .west-lake{width:112px}
+ .almanac{gap:5px}
+ .clock-line{font-size:13px;gap:5px}
+ .forecast{font-size:12px}
+}
+@media(max-width:1000px){
+ .almanac{position:static;grid-column:1/-1;grid-row:3;justify-content:space-between;border-block:1px solid var(--line);padding:5px 0;margin-top:14px}
+ .west-lake{width:144px}
+ .local-info{display:grid;grid-template-columns:1fr auto;gap:5px 24px;align-items:center;justify-items:end}
+ .weather-credit{grid-column:1/-1}
+ .home #demo{padding-block:32px}
+ .home .afterword section{padding-top:30px}
+}
+@media(max-width:680px){
+ .almanac{grid-row:6;border-bottom:none;padding:10px 0 0;gap:7px}
+ .local-info{display:flex;align-items:flex-end;gap:3px}
+ .west-lake{width:clamp(100px,38vw,190px);flex:1;min-width:0;max-width:190px}
+ .clock-line{font-size:13px;gap:4px}
+ .forecast{padding-left:6px;font-size:12px}
+ .date-toggle{font-size:13px}
+ .home #publications{padding-top:26px}
+ .home #demo{padding-top:27px}
+ .home .afterword section{padding-top:27px}
+ .home #publications:before,.home #demo:after,.home .afterword:before{background:linear-gradient(to right,#5274b7 0 30px,#c7d6f0 30px 66px,var(--rule) 66px,transparent)}
+ .colleagues summary{font-size:14px}
+}
+@media(max-width:385px){
+ html[lang=en] .sky{display:none}
+ .clock-line{font-size:12px}
+ .date-toggle{font-size:12px}
+ .weather-credit{font-size:10.5px}
+ .forecast{font-size:11.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes crossing{from{transform:translateX(-23px)}to{transform:translateX(0)}}
+ @keyframes enter-film{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:none}}
+ .skiff{animation:crossing 4.5s cubic-bezier(.25,.52,.42,1) both}
+ .film:not([hidden]),#calendar[open],#study[open],.colleagues[open]>div{animation:enter-film .24s ease-out}
+ .paper .figure img,.cover img{transition:transform .55s ease}
+ .paper .figure:hover img,.cover:hover img{transform:scale(1.024)}
+ .prints img{transition:filter .35s}
+ .prints a:hover img{filter:brightness(1.06)}
+}

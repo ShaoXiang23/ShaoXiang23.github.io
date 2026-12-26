@@ -1,0 +1,26 @@
+<div class="almanac interactive">
+  {% include lake.html %}
+  <div class="local-info">
+    <div class="clock-line"><span lang="en">Hangzhou</span><span lang="zh">杭州</span><time id="clock"></time>
+      <span class="forecast" hidden><span class="sky"></span> <span class="celsius"></span></span>
+    </div>
+    <button class="date-toggle" type="button" aria-controls="calendar" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg>
+      <time id="today"></time><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <small class="weather-credit" hidden><a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></small>
+  </div>
+  <dialog id="calendar" aria-labelledby="month-name">
+    <div class="calendar-title">
+      <button type="button" class="back" aria-label="Previous month / 上个月">‹</button>
+      <strong id="month-name" aria-live="polite"></strong>
+      <button type="button" class="forward" aria-label="Next month / 下个月">›</button>
+    </div>
+    <table><thead><tr></tr></thead><tbody></tbody></table>
+    <div class="calendar-bottom">
+      <button type="button" class="reset-month"><span lang="en">Today</span><span lang="zh">回到今天</span></button>
+      <span>UTC+8</span>
+      <button type="button" class="dismiss" autofocus><span lang="en">Close</span><span lang="zh">关闭</span> ×</button>
+    </div>
+  </dialog>
+</div>

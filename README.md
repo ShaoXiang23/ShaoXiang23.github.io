@@ -1,6 +1,6 @@
 # Shaoxiang Guo · 郭少翔
 
-[Academic homepage](https://shaoxiang23.github.io/) · [Publications](https://shaoxiang23.github.io/publications/) · [CV](https://shaoxiang23.github.io/cv/) · [ORCID](https://orcid.org/0000-0001-6836-284X)
+[Academic homepage](https://shaoxiang23.github.io/) · [Publications](https://shaoxiang23.github.io/publications/) · [CV](https://shaoxiang23.github.io/cv/) · [English PDF](files/Shaoxiang-Guo-CV-EN.pdf) · [中文简历](files/Shaoxiang-Guo-CV-ZH.pdf) · [ORCID](https://orcid.org/0000-0001-6836-284X)
 
 I am a postdoctoral researcher at Zhejiang University. My research interests include multimodal learning, especially audio and video.
 
@@ -15,6 +15,16 @@ This repository serves my bilingual research site on GitHub Pages. It includes a
 - The photo album uses [photos.yml](_data/photos.yml) and two web sizes per photograph in [images/hangzhou](images/hangzhou). Each file name ends in the length of its longer side in pixels.
 
 The publications page checks public ORCID records in the browser. It shows new DOI records in selected past research areas separately from the reviewed list. Other records remain available through the ORCID link. It never writes to the repository. The site remains readable without JavaScript or an ORCID connection.
+
+## Curriculum vitae
+
+The two PDFs and the [web CV](https://shaoxiang23.github.io/cv/) share the same template, citations and awards. After updating the CV, serve the site locally with Jekyll. In a second terminal with Python, Playwright, PyMuPDF and Chromium installed, run `python _tools/export_cv.py`. Use `--browser` to select a Chromium executable. Review both PDFs in `files/` before committing them. The Chinese edition retains the published paper titles in English.
+
+## Local time and page views
+
+The clock and calendar follow Hangzhou time. Weather estimates use fixed city coordinates and are cached for 15 minutes. [Open-Meteo](https://open-meteo.com/) provides the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Weather codes are translated into short labels. The site does not request a visitor’s location.
+
+The production footer uses a single [Hits.sh](https://hits.sh/privacy/) image for aggregate page views. It skips automated browsers and visitors with Do Not Track or Global Privacy Control enabled. The count can be affected by refreshes, caching and blocking. It does not measure unique visitors.
 
 ## Development
 

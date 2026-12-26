@@ -1,24 +1,37 @@
-<section class="pagehead">
-  <div class="heading"><h1>Shaoxiang Guo <span class="han">郭少翔</span></h1>
-  <button id="print" class="interactive more"><span lang="en">Print / Save PDF</span><span lang="zh">打印 / 存为 PDF</span></button></div>
-  <p lang="en">Postdoctoral Researcher · Zhejiang University · Hangzhou, China</p>
-  <p lang="zh">浙江大学信息与电子工程学院博士后 · 杭州</p>
-  <div class="contactline"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="mailto:gsx311381@gmail.com">gsx311381@gmail.com</a> · <a href="{{ site.author.orcid }}">ORCID</a> · <a href="https://github.com/ShaoXiang23">GitHub</a> · <a href="{{ site.url }}/publications/">shaoxiang23.github.io/publications/</a></div>
-</section>
-<section class="cv-research">
-  <h2 lang="en">Research</h2><h2 lang="zh">研究方向</h2>
-  <p lang="en">I study multimodal learning, particularly audio and video. My research at Ocean University of China spanned underwater vision, robotics, 3D reconstruction and hand pose estimation.</p>
-  <p lang="zh">目前主要研究音视频与多模态学习。在中国海洋大学期间，研究方向包括水下视觉、机器人、三维重建和手部姿态估计。</p>
-</section>
-<section id="experience">
-  <h2 lang="en">Research appointments</h2><h2 lang="zh">科研经历</h2>
-  {% include positions.html %}
-</section>
-<section id="education">
+<div class="dossier">
+  <section class="pagehead">
+    <div class="heading">
+      <h1><span lang="en">Shaoxiang Guo <span class="han">郭少翔</span></span><span lang="zh">郭少翔 <span class="latin">Shaoxiang Guo</span></span></h1>
+      <div class="downloads">
+        <a href="/files/Shaoxiang-Guo-CV-EN.pdf" download hreflang="en">English PDF <span aria-hidden="true">↓</span></a>
+        <a href="/files/Shaoxiang-Guo-CV-ZH.pdf" download hreflang="zh">中文 PDF <span aria-hidden="true">↓</span></a>
+        <button id="print" class="interactive"><span lang="en">Print</span><span lang="zh">打印</span></button>
+      </div>
+    </div>
+    <p lang="en">Postdoctoral Researcher · Zhejiang University · Hangzhou, China</p>
+    <p lang="zh">浙江大学信息与电子工程学院博士后 · 杭州</p>
+    <div class="contactline">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      <a href="{{ site.url }}/">shaoxiang23.github.io</a>
+      <a href="{{ site.author.orcid }}">ORCID 0000-0001-6836-284X</a>
+      <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+      <a href="https://github.com/ShaoXiang23">GitHub</a>
+    </div>
+  </section>
+  <section class="cv-research">
+    <h2 lang="en">Research interests</h2><h2 lang="zh">研究方向</h2>
+    <p lang="en">My research focuses on multimodal learning, particularly audio and video. My earlier work spans machine learning, pattern recognition, underwater vision, robotics, 3D reconstruction and hand pose estimation.</p>
+    <p lang="zh">主要研究音视频与多模态学习，曾从事机器学习与模式识别、水下视觉、机器人、三维重建及手部姿态估计研究。</p>
+  </section>
+  <section id="experience">
+    <h2 lang="en">Research appointments</h2><h2 lang="zh">科研经历</h2>
+    {% include positions.html %}
+  </section>
+  <section id="education">
   <h2 lang="en">Education</h2><h2 lang="zh">教育经历</h2>
   <div class="history" id="qingdao"><div class="affiliation"><span>2020 – 2024</span>{% include qingdao.html %}</div><div>
     <h3 lang="en">Ocean University of China</h3><h3 lang="zh">中国海洋大学</h3>
-    <p lang="en">PhD in Computer Application Technology · Advisor Prof. Junyu Dong</p><p lang="zh">计算机应用技术博士</p><p lang="zh">博士生导师为<a href="https://it.ouc.edu.cn/djy/list.htm">董军宇教授</a>（中国海洋大学信息科学与工程学部部长、国家高层次人才）。</p>
+    <p lang="en">PhD in Computer Application Technology · Supervised by <a href="https://it.ouc.edu.cn/djy_en/">Prof. Junyu Dong</a></p><p lang="zh">计算机应用技术博士</p><p lang="zh">博士生导师为<a href="https://it.ouc.edu.cn/djy/list.htm">董军宇教授</a>（中国海洋大学信息科学与工程学部部长、国家高层次人才）。</p>
   </div></div>
   <div class="history"><span>2017 – 2020</span><div>
     <h3 lang="en">Ocean University of China</h3><h3 lang="zh">中国海洋大学</h3>
@@ -29,9 +42,42 @@
     <p lang="en">BEng in Software Engineering</p><p lang="zh">软件工程学士</p>
   </div></div>
 </section>
-{% include honors.html %}
-<section class="cvworks">
-  <div class="heading"><h2 lang="en">First-author papers</h2><h2 lang="zh">第一作者论文</h2>
-  <a class="more" href="/publications/"><span lang="en">Full list</span><span lang="zh">查看全部</span><svg><use href="#arrow"/></svg></a></div>
-  {% include papers.html %}
-</section>
+  <section id="funding">
+    <h2 lang="en">Research projects</h2><h2 lang="zh">科研项目</h2>
+    <div class="project">
+      <h3 lang="en"><a href="https://gtr.ukri.org/projects?ref=EP%2FV051164%2F1">DeMILIO</a> · EPSRC, United Kingdom <small>EP/V051164/1</small></h3>
+      <h3 lang="zh">英国工程与自然科学研究理事会（EPSRC）· <a href="https://gtr.ukri.org/projects?ref=EP%2FV051164%2F1">DeMILIO</a> <small>EP/V051164/1</small></h3>
+      <p lang="en">I helped build a <a href="https://doi.org/10.17861/96c172d0-a06a-4937-bb55-ca6b7a8b8acf">beam image dataset</a>, developed learning algorithms for automatic laser resonator alignment and tested them on a second resonator.</p>
+      <p lang="zh">参与激光谐振腔自动对准研究，承担<a href="https://doi.org/10.17861/96c172d0-a06a-4937-bb55-ca6b7a8b8acf">光斑图像数据集</a>构建、算法开发和跨装置实验验证工作。</p>
+    </div>
+    <div class="project">
+      <h3 lang="en">Vision Lab · Ocean University of China</h3><h3 lang="zh">中国海洋大学视觉实验室</h3>
+      <p lang="en">I contributed to the Science and Technology Innovation 2030 Major Project on New Generation Artificial Intelligence, a National Major Research Instrument Development Project and other NSFC-funded projects.</p>
+      <p lang="zh">参与科技创新 2030—“新一代人工智能”重大项目、国家重大科研仪器研制项目及其他国家自然科学基金项目。</p>
+    </div>
+  </section>
+  <section id="service">
+    <h2 lang="en">Academic service</h2><h2 lang="zh">学术服务</h2>
+    <p><span lang="en">Reviewer for </span><span lang="zh">期刊审稿人　</span>IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), IEEE Transactions on Multimedia (TMM), IEEE Transactions on Circuits and Systems for Video Technology (TCSVT) <span lang="en">and</span><span lang="zh">及</span> Knowledge-Based Systems<span lang="en">.</span><span lang="zh">。</span></p>
+  </section>
+</div>
+<div class="dossier">
+  <section class="cvworks" id="first-author">
+    <div class="heading">
+      <h2 lang="en">First-author publications</h2><h2 lang="zh">第一作者论文</h2>
+      <a class="more" href="/publications/"><span lang="en">Search publications</span><span lang="zh">论文检索</span><svg><use href="#arrow"/></svg></a>
+    </div>
+    {% assign group = 'lead' %}{% include citations.html %}
+  </section>
+  {% include honors.html %}
+</div>
+<div class="dossier">
+  <section class="cvworks" id="coauthored">
+    <h2 lang="en">Other journal and conference papers</h2><h2 lang="zh">其他期刊与会议论文</h2>
+    {% assign group = 'other' %}{% include citations.html %}
+  </section>
+  <section class="cvworks" id="additional">
+    <h2 lang="en">Conference abstract and preprint</h2><h2 lang="zh">会议摘要与预印本</h2>
+    {% assign group = 'additional' %}{% include citations.html %}
+  </section>
+</div>
