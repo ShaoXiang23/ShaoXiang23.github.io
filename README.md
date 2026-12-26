@@ -4,14 +4,15 @@
 
 I am a postdoctoral researcher at Zhejiang University. My research interests include multimodal learning, especially audio and video.
 
-This repository serves my bilingual research site on GitHub Pages. It includes a photographic timeline, two interactive examples from published papers, five first-author papers, a searchable bibliography with BibTeX export, six video demos and a printable CV.
+This repository serves my bilingual research site on GitHub Pages. It includes a photographic timeline, two interactive examples from published papers, five first-author papers, a searchable bibliography with BibTeX export, six annotated video demos, a printable CV and a [West Lake photo album](https://shaoxiang23.github.io/photos/).
 
 ## Updating the site
 
-- Edit the English and Chinese introductions in [profile.html](_includes/profile.html), appointments in [positions.html](_includes/positions.html) and education and honors in [resume.html](_includes/resume.html).
+- Edit the English and Chinese introductions in [profile.html](_includes/profile.html), appointments in [positions.html](_includes/positions.html) and education in [resume.html](_includes/resume.html). The homepage and CV share [honors.html](_includes/honors.html).
 - Update contact and profile links in [_config.yml](_config.yml).
 - Keep papers in [works.yml](_data/works.yml) in reverse chronological order. Use the final publication title, author order, venue and DOI. Featured items also include a figure, a caption and a short explanation in each language.
 - Maintain video links in [demos.yml](_data/demos.yml). The clips stay on the original hosting services.
+- The photo album uses [photos.yml](_data/photos.yml) and two web sizes per photograph in [images/hangzhou](images/hangzhou). Each file name ends in the length of its longer side in pixels.
 
 The publications page checks public ORCID records in the browser. It shows new DOI records in selected past research areas separately from the reviewed list. Other records remain available through the ORCID link. It never writes to the repository. The site remains readable without JavaScript or an ORCID connection.
 
@@ -23,6 +24,7 @@ The repository originated from [Academic Pages](https://github.com/academicpages
 
 ## Image credits
 
+- *Snow at West Lake* photographs © Shaoxiang Guo, December 2026.
 - [South Gate of Zhejiang University Zijingang Campus](https://commons.wikimedia.org/wiki/File:South_Gate_of_Zhejiang_University_Zijingang_Campus.jpg) by 星幻丶碎梦, [Edinburgh panorama](https://commons.wikimedia.org/wiki/File:Edinburgh_panorama_2014-07-06_%2802%29.jpg) by Katie Chan, and [Yushan Campus from Signal Hill](https://commons.wikimedia.org/wiki/File:从信号山旋转观景楼看中国海洋大学鱼山校区.jpg) by Sprt98. The three photographs and their display crops are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Laser experiment details are display crops from [Figure 10, Guo, Risbridger et al., Pattern Recognition (2026)](https://doi.org/10.1016/j.patcog.2026.113145), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Joint order follows [Figure 2, Guo et al., ACM Multimedia (2023)](https://arxiv.org/pdf/2309.16140#page=2).
 - Marks are used to identify the institutions in my career history. They belong to [Zhejiang University](https://www.zju.edu.cn/), [The National Robotarium](https://thenationalrobotarium.com/), [Heriot-Watt University](https://www.hw.ac.uk/), [The University of Edinburgh](https://www.ed.ac.uk/) and [Ocean University of China](https://www.ouc.edu.cn/).

@@ -3,11 +3,14 @@ main:
     url: /
   - title: Selected Papers
     url: /#publications
-  - title: Experiments
-    url: /#research
   - title: Demos
     url: /#demo
+  - title: Honors
+    url: /#honors
   - title: All Publications
     url: /publications/
   - title: CV
     url: /cv/
+
+  - title: Photos
+    url: /photos/

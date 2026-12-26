@@ -1,0 +1,26 @@
+<section id="demo">
+  <h2 lang="en">Research Demos</h2><h2 lang="zh">研究演示</h2>
+  <div class="screening">
+    <div class="reel" aria-live="polite">
+    {% for demo in site.data.demos %}
+      <article class="film" id="film-{{ forloop.index }}">
+        <a href="{{ demo.url }}" target="_blank" rel="noopener">
+          <div class="still"><img loading="lazy" src="{{ demo.image }}" alt=""><span><svg><use href="#play"/></svg><span lang="zh">观看视频</span><span lang="en">Watch video</span></span></div>
+          <h3><span lang="en">{{ demo.title }}</span><span lang="zh">{{ demo.zh }}</span> <svg><use href="#out"/></svg></h3>
+        </a>
+        <p lang="en">{{ demo.caption }}</p><p lang="zh">{{ demo.caption_zh }}</p>
+      </article>
+    {% endfor %}
+    </div>
+    <div class="programme" hidden role="group" aria-label="Select a video / 选择演示">
+    {% for demo in site.data.demos %}
+      <button aria-controls="film-{{ forloop.index }}">
+        <span class="num">0{{ forloop.index }}</span>
+        <span><strong lang="en">{{ demo.title }}</strong><strong lang="zh">{{ demo.zh }}</strong>
+        <small lang="en">{{ demo.subject }}</small><small lang="zh">{{ demo.subject_zh }}</small></span>
+        <svg><use href="#play"/></svg>
+      </button>
+    {% endfor %}
+    </div>
+  </div>
+</section>

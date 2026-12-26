@@ -48,8 +48,8 @@ body{position:relative;isolation:isolate}
 .bar{height:64px;font-size:16px;font-weight:560;justify-content:space-between}
 nav{height:100%;gap:clamp(19px,2.7vw,52px)}
 nav a{color:var(--body);position:relative;display:flex;align-items:center;height:100%}
-nav a:hover,.profiles a:hover,.videos a:hover{text-decoration:none}
-nav a:hover,nav [aria-current],#lang:hover,.videos a:hover,.paper h3 a:hover{color:var(--link)}
+nav a:hover,.profiles a:hover{text-decoration:none}
+nav a:hover,nav [aria-current],#lang:hover,.paper h3 a:hover{color:var(--link)}
 nav [aria-current]:after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--link)}
 #lang,#hamburger{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);padding:10px 0;font-size:15px}
 #lang svg{width:18px;height:18px;color:var(--soft)}
@@ -86,7 +86,6 @@ figure{margin:0;min-width:0}
 figcaption{font-size:13px;line-height:1.5;color:var(--soft);margin-top:10px}
 figcaption a,.credits a{color:inherit;text-decoration:underline;text-decoration-color:var(--line)}
 .portrait img{width:100%;height:auto;aspect-ratio:.95;object-fit:cover;object-position:50% 45%;border-radius:5px}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 .more{gap:7px;color:var(--link);width:fit-content;line-height:1.45;letter-spacing:-.01em}
 
 .more svg,.links svg{width:17px;height:17px;transition:transform .18s ease}
@@ -101,8 +100,8 @@ small,#result{font-size:13.5px;color:var(--soft)}
 .venue,.history>span{font-size:15px;font-weight:550;letter-spacing:-.015em;color:var(--soft)}
 .venue span{display:block;color:var(--link);font-weight:680}
 .venue small{display:block}
-.paper h3 a,.videos a{color:var(--ink)}
-.paper h3 a svg,.videos a>svg{width:15px;height:15px;vertical-align:.03em;color:var(--soft)}
+.paper h3 a{color:var(--ink)}
+.paper h3 a svg{width:15px;height:15px;vertical-align:.03em;color:var(--soft)}
 .byline,.history p{margin:6px 0 0;font-size:15.6px}
 .byline strong{font-weight:650}
 .links{flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-size:14px}
@@ -110,13 +109,6 @@ small,#result{font-size:13.5px;color:var(--soft)}
 .cite:hover{color:var(--link)}
 .cite svg{width:15px;height:15px}
 pre{background:var(--panel);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-.videos{row-gap:27px}
-.videos a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 4px}
-.videos strong{color:inherit;line-height:1.4;letter-spacing:-.02em}
-.videos a div{position:relative;border-radius:3px;aspect-ratio:16/9;overflow:hidden;grid-column:1/-1;background:var(--panel)}
-.videos img{width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
-.videos a:hover img{transform:scale(1.045)}
-.videos div svg{position:absolute;bottom:11px;left:11px;width:38px;height:38px;padding:8px;border-radius:50%;background:#263244ce;color:#fff;backdrop-filter:blur(4px)}
 footer.wrap{justify-content:space-between;padding:32px 0 45px;color:var(--soft);font-size:14px}
 footer,footer>div{gap:18px;flex-wrap:wrap}
 footer a{color:inherit}
@@ -339,7 +331,6 @@ dialog .heading:first-child{position:sticky;top:0;z-index:1;background:var(--pap
   .intro .position[lang=zh]{font-size:19px}
   .note{gap:4%}.note h3{font-size:27px}
   .options button{font-size:13px;padding:7px}
-  .videos{gap:16px}.videos strong{font-size:14px}
 }
 @media screen and (max-width:1000px){
   .front{display:grid;grid-template-columns:1fr 27%;gap:0 5%;padding-top:30px}
@@ -356,7 +347,6 @@ dialog .heading:first-child{position:sticky;top:0;z-index:1;background:var(--pap
   .journey h4{font-size:16px}
   .bar{font-size:15px}
   .note .options{flex-wrap:wrap}
-  .videos{gap:20px}
   .home .paper{gap:19px}
 }
 @media screen and (max-width:800px){
@@ -372,7 +362,6 @@ dialog .heading:first-child{position:sticky;top:0;z-index:1;background:var(--pap
   :root{scroll-padding-top:75px}
   .journey article .landscape{aspect-ratio:auto}
   .journey .insignia{margin:0 0 8px}
-  .videos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .paper,.history{grid-template-columns:1fr;gap:8px}
   .venue{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .pagehead{padding-top:34px}
@@ -406,7 +395,6 @@ dialog .heading:first-child{position:sticky;top:0;z-index:1;background:var(--pap
   .profiles svg{width:16px;height:16px}
   .home #experience{padding:18px 0 24px}
   .home #publications{padding-top:24px}
-  .videos{grid-template-columns:1fr;gap:20px}
   .heading{gap:8px;margin-bottom:16px}h2{margin-bottom:18px}
   .heading .more{font-size:14px}
   .filters{gap:14px;margin-top:20px}.filters input{width:100%}

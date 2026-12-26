@@ -1,6 +1,8 @@
-<section id="research">
-  <span class="anchor" id="projects"></span>
-  <h2 lang="en">Experiments</h2><h2 lang="zh">实验与分析</h2>
+<dialog id="study" aria-label="Interactive figure / 交互图示">
+  <div class="heading"><strong lang="en">Interactive figure</strong><strong lang="zh">交互图示</strong>
+  <button class="dismiss" type="button" autofocus><span lang="en">Close</span><span lang="zh">关闭</span> ×</button></div>
+</dialog>
+<div id="studies">
   <article id="optics" class="note">
     <figure>
       <a class="bench" href="/images/resonator.jpg" aria-label="Laser resonator, full figure / 激光谐振腔原图"></a>
@@ -14,15 +16,13 @@
     <div>
       <div class="folio">01 &nbsp; / &nbsp; Pattern Recognition &nbsp; 2026</div>
       <h3 lang="en">Laser alignment across two resonators</h3><h3 lang="zh">同一设计下，两台谐振腔的差异</h3>
-      <p lang="en">We built two laser resonators in Edinburgh. Even though we used the same design, a mirror setting that gave us a stable beam on the first setup didn’t always work on the second.</p>
-      <p lang="zh">在爱丁堡，我们按同一套设计搭建了两台激光谐振腔。实验中我们发现，两台装置能维持光束稳定的镜面调节范围并不完全相同。</p>
-      <p lang="en">We trained on over 6,000 beam images from the first setup and ran 30 trials on the second. After alignment, the beam profiler measured a mean Gaussian fit confidence of 90.4%.</p>
-      <p lang="zh">我们用第一台装置采集的 6,000 多张光斑图像训练模型，在第二台上完成了 30 次对准实验。对准后，光束分析仪测得的高斯拟合置信度平均为 90.4%。</p>
+      <p lang="en">We trained on over 6,000 beam images from one resonator and ran 30 trials on another. After alignment, the beam profiler measured a mean Gaussian fit confidence of 90.4%.</p>
+      <p lang="zh">我们用一台谐振腔采集的 6,000 多张光斑图像训练模型，在另一台上完成了 30 次对准实验。对准后，光束分析仪测得的高斯拟合置信度平均为 90.4%。</p>
       <div class="options interactive" role="group" aria-label="Select trial / 切换样例">
         <span lang="en">Example</span><span lang="zh">切换样例</span>
         {% for n in (1..4) %}<button data-trial="{{ n }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ n }}</button>{% endfor %}
       </div>
-      <div class="links"><a href="#alignment"><span lang="en">Paper</span><span lang="zh">论文</span> ↓</a><a href="https://www.youtube.com/watch?v=Y2_CL1JyBng"><span lang="en">Watch the experiment</span><span lang="zh">实机演示</span> ↗</a></div>
+      <div class="links"><a href="#alignment"><span lang="en">Paper</span><span lang="zh">论文</span> ↑</a><a href="https://www.youtube.com/watch?v=Y2_CL1JyBng"><span lang="en">Watch the experiment</span><span lang="zh">实机演示</span> ↗</a></div>
     </div>
   </article>
   <article id="joints" class="note">
@@ -41,7 +41,7 @@
         <button data-axis="z" aria-pressed="true"><span lang="en">Near to far</span><span lang="zh">从近到远</span></button>
       </div>
       <div class="joint-order interactive" aria-live="polite"></div>
-      <div class="links"><a href="#cliphand"><span lang="en">Paper</span><span lang="zh">论文</span> ↓</a><a href="https://github.com/ShaoXiang23/CLIP_Hand_Demo"><span lang="en">Demo &amp; code</span><span lang="zh">演示与代码</span> ↗</a></div>
+      <div class="links"><a href="#cliphand"><span lang="en">Paper</span><span lang="zh">论文</span> ↑</a><a href="https://github.com/ShaoXiang23/CLIP_Hand_Demo"><span lang="en">Demo &amp; code</span><span lang="zh">演示与代码</span> ↗</a></div>
     </div>
   </article>
-</section>
+</div>

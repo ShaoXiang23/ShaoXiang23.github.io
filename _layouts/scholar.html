@@ -7,10 +7,10 @@
   <meta name="description" content="{{ site.description | escape }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ site.description | escape }}">
-  <meta property="og:image" content="{{ site.url }}/images/wechat1.png">
+  <meta property="og:image" content="{{ site.url }}{% if page.section == 'photos' %}/images/hangzhou/causeway-860.jpg{% else %}/images/wechat1.png{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg?v=4" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.svg?v=5" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
@@ -22,16 +22,19 @@
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/scholar.css?v=4">
-  <script defer src="/assets/scholar.js?v=4"></script>
+  <link rel="stylesheet" href="/assets/scholar.css?v=5">
+  <link rel="stylesheet" href="/assets/showcase.css?v=5">
+  <script defer src="/assets/scholar.js?v=5"></script>
   {% if page.section == 'home' %}
-  <script defer src="/assets/figures.js?v=4"></script>
-  <script defer src="/assets/notes.js"></script>
+  <script defer src="/assets/figures.js?v=5"></script>
+  <script defer src="/assets/notes.js?v=5"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
   </script>
   {% elsif page.section == 'publications' %}
   <script defer src="/assets/orcid.js"></script>
+  {% elsif page.section == 'photos' %}
+  <script defer src="/assets/photos.js?v=5"></script>
   {% endif %}
 </head>
 <body class="{{ page.section }}" id="top">
@@ -43,10 +46,11 @@
     <nav id="nav" aria-label="Main">
       <a href="/" {% if page.section == 'home' %}aria-current="page"{% endif %}><span lang="en">About</span><span lang="zh">简介</span></a>
       <a href="/#publications"><span lang="en">Selected Papers</span><span lang="zh">代表论文</span></a>
-      <a href="/#research"><span lang="en">Experiments</span><span lang="zh">实验</span></a>
       <a href="/#demo"><span lang="en">Demos</span><span lang="zh">演示</span></a>
+      <a href="/#honors"><span lang="en">Honors</span><span lang="zh">荣誉</span></a>
       <a href="/publications/" {% if page.section == 'publications' %}aria-current="page"{% endif %}><span lang="en">All Publications</span><span lang="zh">全部论文</span></a>
       <a href="/cv/" {% if page.section == 'cv' %}aria-current="page"{% endif %}><span lang="en">CV</span><span lang="zh">履历</span></a>
+      <a href="/photos/" {% if page.section == 'photos' %}aria-current="page"{% endif %}><span lang="en">Photos</span><span lang="zh">相册</span></a>
     </nav>
     <button id="lang" class="interactive" aria-label="Switch language / 切换语言"><svg><use href="#globe"/></svg><span lang="en">中文</span><span lang="zh">English</span></button>
   </div>
@@ -58,6 +62,8 @@
   {% include bibliography.html %}
 {% elsif page.section == 'cv' %}
   {% include resume.html %}
+{% elsif page.section == 'photos' %}
+  {% include photos.html %}
 {% else %}
   <section><h1>404</h1><a class="more" href="/"><span lang="en">Return to Shaoxiang Guo’s homepage</span><span lang="zh">返回郭少翔的主页</span> <svg><use href="#arrow"/></svg></a></section>
 {% endif %}

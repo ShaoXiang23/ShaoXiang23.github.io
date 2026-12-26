@@ -1,0 +1,40 @@
+<section class="photo-title">
+  <p><span lang="zh">杭州 &nbsp; / &nbsp; 2026 年 12 月</span><span lang="en">Hangzhou &nbsp; / &nbsp; December 2026</span></p>
+  <h1 lang="en">Snow at West Lake</h1><h1 lang="zh">西湖雪夜</h1>
+  <div class="photo-byline"><span lang="zh">摄影 &nbsp; 郭少翔</span><span lang="en">Photographs by Shaoxiang Guo</span></div>
+</section>
+<div class="photo-tabs interactive" role="group" aria-label="Collections / 分类">
+  <a href="#all"><span lang="en">All</span><span lang="zh">全部</span> <small>10</small></a>
+  {% for group in site.data.photos %}
+  <a href="#{{ group.id }}"><span lang="en">{{ group.title }}</span><span lang="zh">{{ group.zh }}</span> <small>{{ group.photos.size }}</small></a>
+  {% endfor %}
+</div>
+<div class="collections" id="all">
+{% for group in site.data.photos %}
+  <section class="collection" data-collection="{{ group.id }}">
+    <h2><i>0{{ forloop.index }}</i><span lang="en">{{ group.title }}</span><span lang="zh">{{ group.zh }}</span></h2>
+    <div class="prints">
+    {% for photo in group.photos %}
+      <a class="print" href="/images/hangzhou/{{ photo.slug }}-2048.jpg" data-name="{{ photo.slug }}">
+        <figure>
+          <img alt="{{ photo.caption | escape }}" data-zh="{{ photo.caption_zh | escape }}" src="/images/hangzhou/{{ photo.slug }}-860.jpg"
+            {% if group.id == 'details' %}width="483" height="860"{% else %}width="860" height="483"{% endif %}
+            {% if forloop.first and group.id != 'details' %}srcset="/images/hangzhou/{{ photo.slug }}-860.jpg 860w, /images/hangzhou/{{ photo.slug }}-2048.jpg 2048w" sizes="(max-width: 760px) 92vw, 62vw"{% endif %}
+            {% if photo.slug == 'causeway' %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          <figcaption><span lang="en">{{ photo.title }}</span><span lang="zh">{{ photo.zh }}</span></figcaption>
+        </figure>
+      </a>
+    {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+</div>
+<dialog id="lightbox" aria-label="Photograph / 照片">
+  <div class="heading"><span class="counter"></span><button class="dismiss" autofocus><span lang="en">Close</span><span lang="zh">关闭</span> ×</button></div>
+  <img alt="" class="enlarged">
+  <div class="frame-tools">
+    <button class="prev" aria-label="Previous / 上一张">←</button>
+    <div aria-live="polite"><strong></strong><p></p></div>
+    <button class="next" aria-label="Next / 下一张">→</button>
+  </div>
+</dialog>

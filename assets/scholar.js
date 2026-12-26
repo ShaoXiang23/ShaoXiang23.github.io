@@ -3,7 +3,7 @@
   const doc = document.documentElement;
   const zh = () => doc.lang === 'zh';
   const originalTitle = document.title;
-  const titleZh = {home:'郭少翔 · 浙江大学', publications:'论文与学术成果 · 郭少翔', cv:'个人履历 · 郭少翔', missing:'页面未找到 · 郭少翔'};
+  const titleZh = {photos:"西湖雪夜 · 郭少翔", home:'郭少翔 · 浙江大学', publications:'论文与学术成果 · 郭少翔', cv:'个人履历 · 郭少翔', missing:'页面未找到 · 郭少翔'};
   function localize() {
     document.title = zh() ? titleZh[document.body.className] : originalTitle;
     $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
@@ -88,14 +88,15 @@
 
   if (document.body.classList.contains('home')) {
     const preserveAnchor = () => {
-      if (['#honors', '#education'].includes(location.hash)) location.replace('/cv/' + location.hash);
+      if (location.hash === '#education') location.replace('/cv/' + location.hash);
     };
     window.addEventListener('hashchange', preserveAnchor);
     preserveAnchor();
-    const markers = [$('#publications'), $('#research'), $('#demo')];
+    const markers = [$('#publications'), $('#demo'), $('#honors')];
     const navLinks = [...document.querySelectorAll('#nav a')];
     const markSection = () => {
-      const active = markers.filter(m => m.getBoundingClientRect().top <= 125).pop();
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3;
+      const active = atEnd ? markers.at(-1) : markers.filter(m => m.getBoundingClientRect().top <= 125).pop();
       const id = active ? '#' + active.id : '';
       navLinks.forEach(a => {
         if (a.hash === id && a.pathname === '/') a.setAttribute('aria-current', 'location');
@@ -107,7 +108,7 @@
     markSection();
   }
   $('#lang').onclick = () => {
-    const focus = [...document.querySelectorAll('main section, main .paper, .note')].reverse().find(el => el.getBoundingClientRect().top <= 120);
+    const focus = [...document.querySelectorAll('main section, main .paper, .note')].reverse().find(el => el.getClientRects().length && el.getBoundingClientRect().top <= 120);
     const before = focus?.getBoundingClientRect().top;
     doc.lang = zh() ? 'en' : 'zh';
     document.dispatchEvent(new Event('languagechange'));

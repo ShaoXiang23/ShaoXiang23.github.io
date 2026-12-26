@@ -18,15 +18,17 @@
         <p class="position" lang="en">Postdoctoral Researcher <span>·</span> <a href="https://www.zju.edu.cn/english/">Zhejiang University</a></p>
         <p class="position" lang="zh"><a href="https://www.zju.edu.cn/">浙江大学</a> 信息与电子工程学院<span class="degree">博士后</span></p>
         <p lang="en">I work with <a href="https://person.zju.edu.cn/susanto">Prof. Susanto Rahardja</a> on multimodal learning, particularly audio and video.</p>
-        <p lang="zh">我主要从事音视频与多模态学习研究。</p>
-        <p lang="en">During my PhD at Ocean University of China, I studied how to estimate <a href="#joints">3D hand pose from a single image</a>. After graduating in 2024, I joined the National Robotarium in Edinburgh to work on <a href="#optics">automatic laser alignment</a>.</p>
-        <p lang="zh">在中国海洋大学攻读博士学位期间，我主要研究<a href="#joints">单目三维手部姿态估计</a>。2024 年毕业后，我前往爱丁堡，在英国国家机器人中心从事<a href="#optics">激光谐振腔自动对准</a>研究。</p>
+        <p lang="zh">我的研究方向是多模态学习，主要关注音频与视频。</p>
+        <p lang="en">I received my PhD from Ocean University of China in 2024. In Qingdao, I worked on underwater vision, robotics, 3D reconstruction and hand pose estimation. I then moved to Edinburgh for a postdoc at the National Robotarium, where I studied machine learning and pattern recognition as part of the EPSRC-funded <a href="https://gtr.ukri.org/projects?ref=EP%2FV051164%2F1">DeMILIO</a> project.</p>
+        <p lang="zh">我于 2024 年在中国海洋大学获得博士学位。在海大期间，我的研究涉及水下视觉、机器人、三维重建与手部姿态估计。随后，我在爱丁堡的英国国家机器人中心从事机器学习与模式识别研究，主要参与英国工程与自然科学研究理事会（EPSRC）资助的 <a href="https://gtr.ukri.org/projects?ref=EP%2FV051164%2F1">DeMILIO</a> 项目。</p>
       </div>
     </section>
     {% include places.html %}
   </div>
 </div>
+{% include collaborators.html %}
 <section id="publications">
+  <span class="anchor" id="projects"></span><span class="anchor" id="research"></span>
   <div class="heading">
     <h2 lang="en">Selected Papers</h2><h2 lang="zh">代表论文</h2>
     <a class="more" href="/publications/"><span lang="en">All publications</span><span lang="zh">全部论文</span><svg><use href="#arrow"/></svg></a>
@@ -35,17 +37,24 @@
   {% include viewer.html %}
 </section>
 {% include notes.html %}
-<section id="demo">
-  <h2 lang="en">Research Demos</h2><h2 lang="zh">研究演示</h2>
-  <div class="videos">
-    {% for demo in site.data.demos %}
-    <a href="{{ demo.url }}">
-      <div><img loading="lazy" src="{{ demo.image }}" alt=""><svg><use href="#play"/></svg></div>
-      <strong lang="en">{{ demo.title }}</strong><strong lang="zh">{{ demo.zh }}</strong><svg><use href="#out"/></svg>
+{% include demos.html %}
+<div class="afterword">
+  {% include honors.html %}
+  <section class="album">
+    <div class="heading">
+      <h2 lang="en">Photography</h2><h2 lang="zh">摄影</h2>
+      <a href="/photos/" class="more"><span lang="en">View album</span><span lang="zh">进入相册</span><svg><use href="#arrow"/></svg></a>
+    </div>
+    <a href="/photos/" class="cover">
+      <img src="/images/hangzhou/snowman-860.jpg" loading="lazy" width="860" height="483" alt="A snowman overlooking West Lake" data-zh="湖畔的小雪人和西湖夜色">
+      <div><span lang="en">Snow at West Lake</span><span lang="zh">西湖雪夜</span>
+      <small lang="en">Hangzhou &nbsp; · &nbsp; 10 photographs</small><small lang="zh">杭州 &nbsp; · &nbsp; 10 张照片</small></div>
     </a>
-    {% endfor %}
-  </div>
-</section>
+    <div class="album-links">
+      {% for group in site.data.photos %}<a href="/photos/#{{ group.id }}"><span lang="en">{{ group.title }}</span><span lang="zh">{{ group.zh }}</span></a>{% endfor %}
+    </div>
+  </section>
+</div>
   <details class="credits"><summary><span lang="en">Photographs &amp; credits</span><span lang="zh">照片与出处</span></summary>
     <p><a href="https://commons.wikimedia.org/wiki/File:South_Gate_of_Zhejiang_University_Zijingang_Campus.jpg"><span lang="en">Zijingang Campus, South Gate</span><span lang="zh">浙江大学紫金港校区南门</span></a> · 星幻丶碎梦</p>
     <p><a href="https://commons.wikimedia.org/wiki/File:Edinburgh_panorama_2014-07-06_%2802%29.jpg"><span lang="en">Edinburgh panorama</span><span lang="zh">爱丁堡全景</span></a> · Katie Chan</p>

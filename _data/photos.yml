@@ -1,0 +1,62 @@
+- id: walk
+  zh: "沿堤而行"
+  title: "Along the causeway"
+  photos:
+    - slug: causeway
+      zh: "长堤夜灯"
+      title: "Lamplight on the causeway"
+      caption: "The lamps reflect off the wet paving between two strips of snow."
+      caption_zh: "积雪铺在路的两旁，中间的石板映着一排灯。"
+    - slug: gate
+      zh: "雪落牌坊"
+      title: "Snow at the gateway"
+      caption: "Light catches the snow on the branches beside the stone gateway."
+      caption_zh: "石牌坊旁，灯光照亮了枝头的积雪。"
+    - slug: pavilion
+      zh: "林间雪亭"
+      title: "A pavilion among the trees"
+      caption: "Bare branches frame a pavilion by the lake."
+      caption_zh: "隔着几株落了叶的树，能望见湖边的亭子。"
+- id: details
+  zh: "树影与飞檐"
+  title: "Branches and eaves"
+  photos:
+    - slug: path
+      zh: "金树与石径"
+      title: "A path to the water"
+      caption: "A tree glows gold at the end of a narrow path to the shore."
+      caption_zh: "石径尽头，岸边的一棵树被灯映成了金色。"
+    - slug: leaves
+      zh: "绿叶承雪"
+      title: "Snow on green leaves"
+      caption: "Snow has settled on the branches above the green leaves."
+      caption_zh: "树叶还是绿的，枝上已经有了一层薄雪。"
+    - slug: willow
+      zh: "蓝夜垂柳"
+      title: "Willow at dusk"
+      caption: "A willow leans over the water beyond the snow-covered grass."
+      caption_zh: "隔着覆雪的草地，一株柳树垂向湖面。"
+    - slug: eaves
+      zh: "雪映飞檐"
+      title: "Snow along the eaves"
+      caption: "Snow outlines the upward curve of the tiled roof."
+      caption_zh: "雪沿着瓦垄落下，勾出了亭子的飞檐。"
+- id: lake
+  zh: "湖上夜色"
+  title: "Across the lake"
+  photos:
+    - slug: snowman
+      zh: "小雪人望湖"
+      title: "A snowman by the lake"
+      caption: "A small snowman on the railing faces a line of lights across the water."
+      caption_zh: "栏杆上有个小雪人，正对着远处的一排灯火。"
+    - slug: warm-light
+      zh: "湖上暖灯"
+      title: "A single light"
+      caption: "A single warm light reflects on the blue water."
+      caption_zh: "对岸一盏暖灯，在蓝色的湖面上留下一道倒影。"
+    - slug: snowfall
+      zh: "风雪过湖"
+      title: "Snow over West Lake"
+      caption: "The wind drives snow across the lights on the far shore."
+      caption_zh: "风把雪吹斜了，远岸的灯光透过雪幕。"
