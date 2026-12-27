@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ site.url }}{% if page.section == 'photos' %}/images/hangzhou/causeway-860.jpg{% else %}/images/wechat1.png{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg?v=8" type="image/svg+xml">
+  <link rel="icon" href="/assets/blank-tab.svg?v=10" type="image/svg+xml" sizes="any">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
@@ -27,7 +27,11 @@
   {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=8">{% endif %}
   <link rel="stylesheet" href="/assets/lakeside.css?v=8" media="screen">
   <link rel="stylesheet" href="/assets/edition.css?v=8" media="screen">
-  {% if page.section == 'home' %}<link rel="stylesheet" href="/assets/sections.css?v=9" media="screen">{% endif %}
+  {% if page.section == 'home' %}
+  <link rel="stylesheet" href="/assets/sections.css?v=9" media="screen">
+  {% elsif page.section == 'publications' or page.section == 'cv' or page.section == 'photos' %}
+  <link rel="stylesheet" href="/assets/inside.css?v=10" media="screen">
+  {% endif %}
   <script defer src="/assets/scholar.js?v=8"></script>
   <script defer src="/assets/lakeside.js?v=8"></script>
   {% if page.section == 'home' %}
@@ -40,7 +44,7 @@
   <script defer src="/assets/figures.js?v=8"></script>
   <script defer src="/assets/notes.js?v=9"></script>
   {% elsif page.section == 'photos' %}
-  <script defer src="/assets/photos.js?v=8"></script>
+  <script defer src="/assets/photos.js?v=10"></script>
   {% endif %}
 </head>
 <body class="{{ page.section }}" id="top">

@@ -1,22 +1,37 @@
 <section class="pagehead">
+  <div class="library-intro">
   <h1 lang="en">Publications</h1><h1 lang="zh">论文与学术成果</h1>
-  <p lang="en">Journal articles, conference papers, abstracts and preprints. See also <a href="{{ site.author.orcid }}">ORCID</a> and <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">Google Scholar</a>.</p>
-  <p lang="zh">收录期刊论文、会议论文、会议摘要及预印本。中文题名为参考译名，引用时请使用英文原题。另见 <a href="{{ site.author.orcid }}">ORCID</a> 和 <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">谷歌学术</a>。</p>
+  <p lang="en">Journal articles, conference papers, abstracts and preprints. <span class="directory">See also <a href="{{ site.author.orcid }}">ORCID</a> and <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">Google Scholar</a>.</span></p>
+  <p lang="zh">收录期刊论文、会议论文、会议摘要及预印本。中文题名为参考译名，引用时请使用英文原题。<span class="directory">另见 <a href="{{ site.author.orcid }}">ORCID</a> 和 <a href="https://scholar.google.com/citations?user=dtqh5RQAAAAJ">谷歌学术</a>。</span></p>
+  </div>
   <div id="updates" hidden></div>
+  <div class="library-tools">
   <div class="filters interactive">
     <div id="types" role="group" aria-label="Publication type / 成果类型">
       {% assign types = "all,first,journal,conference,abstract,preprint" | split: "," %}
       {% assign english = "All,First author,Journals,Conferences,Abstracts,Preprints" | split: "," %}
       {% assign chinese = "全部,第一作者,期刊,会议,摘要,预印本" | split: "," %}
       {% for type in types %}
-      <button data-type="{{ type }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span lang="en">{{ english[forloop.index0] }}</span><span lang="zh">{{ chinese[forloop.index0] }}</span></button>
+      {% if type == 'all' %}{% assign amount = site.data.works.size %}
+      {% elsif type == 'first' %}
+        {% assign amount = 0 %}
+        {% for item in site.data.works %}
+        {% assign lead = item.authors | split: ', ' | first %}
+        {% if item.selected and lead == 'Shaoxiang Guo' %}{% assign amount = amount | plus: 1 %}{% endif %}
+        {% endfor %}
+      {% else %}{% assign subset = site.data.works | where: 'kind', type %}{% assign amount = subset.size %}{% endif %}
+      <button data-type="{{ type }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span lang="en">{{ english[forloop.index0] }}</span><span lang="zh">{{ chinese[forloop.index0] }}</span><small>{{ amount }}</small></button>
       {% endfor %}
     </div>
-    <input type="search" id="search" placeholder="Search papers, authors, years…" aria-label="Search publications / 检索论文">
+    <div class="lookup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></svg>
+      <input type="search" id="search" placeholder="Search papers, authors, years…" aria-label="Search publications / 检索论文">
+    </div>
   </div>
   <div class="results-bar">
     <div id="result" aria-live="polite"></div>
     <button id="export-bib" class="interactive"><span lang="en">Export results as BibTeX</span><span lang="zh">导出当前结果的 BibTeX</span> ↓</button>
+  </div>
   </div>
   {% include papers.html %}
 </section>

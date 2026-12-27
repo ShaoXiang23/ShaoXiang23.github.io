@@ -3,6 +3,7 @@
   const nav = [...document.querySelectorAll('.photo-tabs a')];
   const sections = [...document.querySelectorAll('.collection')];
   const photo = viewer.querySelector('.enlarged');
+  const strip = viewer.querySelector('.strip');
   let visible = [];
   let index = 0;
   function filter() {
@@ -14,6 +15,7 @@
     });
     sections.forEach(group => group.hidden = slug !== 'all' && group.dataset.collection !== slug);
     visible = [...document.querySelectorAll('.collection:not([hidden]) .print')];
+    strip.replaceChildren();
   }
   filter();
   window.addEventListener('hashchange', filter);
@@ -24,15 +26,47 @@
     filter();
   }));
   if (!viewer.showModal) return;
+  function titleOf(item) {
+    return item.querySelector('figcaption [lang="' + document.documentElement.lang + '"]').textContent;
+  }
+  function populateStrip() {
+    const buttons = visible.map((item,i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const img = new Image();
+      img.alt = '';
+      img.src = item.querySelector('img').src;
+      button.append(img);
+      button.setAttribute('aria-label', (i + 1) + ' · ' + titleOf(item));
+      button.onclick = () => display(i);
+      return button;
+    });
+    strip.replaceChildren(...buttons);
+  }
   function display(n) {
+    if (!strip.children.length) populateStrip();
     index = (n + visible.length) % visible.length;
     const target = visible[index];
     photo.src = target.href;
     photo.alt = target.querySelector('img').alt;
-    viewer.querySelector('strong').textContent = target.querySelector('figcaption [lang="' + document.documentElement.lang + '"]').textContent;
+    viewer.querySelector('strong').textContent = titleOf(target);
     viewer.querySelector('p').textContent = photo.alt;
     viewer.querySelector('.counter').textContent = (index + 1) + ' / ' + visible.length;
+    Array.from(strip.children).forEach((button,i) => {
+      button.setAttribute('aria-current',String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    requestAnimationFrame(() => {
+      if (!viewer.open || !strip.children[index]) return;
+      const current = strip.children[index];
+      strip.scrollLeft = current.offsetLeft + current.offsetWidth / 2 - strip.clientWidth / 2;
+      if (strip.contains(document.activeElement)) current.focus({preventScroll:true});
+    });
   }
+  document.addEventListener('languagechange', () => {
+    strip.replaceChildren();
+    if (viewer.open) requestAnimationFrame(() => display(index));
+  });
   document.querySelectorAll('.print').forEach(link => {
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', e => {

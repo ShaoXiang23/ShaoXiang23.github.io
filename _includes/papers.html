@@ -8,7 +8,7 @@
     {% else %}{% assign entry = "misc" %}{% assign venueKey = "howpublished" %}{% endif %}
     <article id="{{ work.id }}" class="paper" data-kind="{{ work.kind }}" data-first="{{ featured }}">
       <div class="paper-margin">
-        <div class="venue"><span>{{ work.short }}</span> {{ work.year }}
+        <div class="venue"><span>{{ work.short }}</span> <time>{{ work.year }}</time>
           {% if work.kind == 'abstract' %}<small lang="en">Abstract</small><small lang="zh">会议摘要</small>{% endif %}
           {% if work.kind == 'preprint' %}<small lang="en">Preprint</small><small lang="zh">预印本</small>{% endif %}
         </div>
@@ -22,9 +22,7 @@
         {% endif %}
       </div>
       <div class="work">
-        <h3><a href="{{ work.url }}"><span lang="en">{{ work.display_title | default: work.title | escape }}</span><span lang="zh">{{ work.title_zh | escape }}</span> <svg><use href="#out"/></svg></a></h3>
-        <p class="original-title" lang="zh">{{ work.display_title | default: work.title | escape }}</p>
-        <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}</p>
+        {% include paper-heading.html %}
         {% if work.id == 'alignment' %}<small lang="en">Shaoxiang Guo and Donald Risbridger contributed equally.</small><small lang="zh">郭少翔与 Donald Risbridger 为共同第一作者。</small>{% endif %}
         {% if featured %}<p class="abstract" lang="en">{{ work.intro | escape }}</p><p class="abstract" lang="zh">{{ work.cn | escape }}</p>{% endif %}
         <div class="links">
