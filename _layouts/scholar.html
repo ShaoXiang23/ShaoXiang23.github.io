@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ site.url }}{% if page.section == 'photos' %}/images/hangzhou/causeway-860.jpg{% else %}/images/wechat1.png{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg?v=7" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.svg?v=8" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
@@ -22,23 +22,24 @@
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/scholar.css?v=7">
-  <link rel="stylesheet" href="/assets/showcase.css?v=7">
-  {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=7">{% endif %}
-  <link rel="stylesheet" href="/assets/lakeside.css?v=7" media="screen">
-  <script defer src="/assets/scholar.js?v=7"></script>
-  <script defer src="/assets/lakeside.js?v=7"></script>
+  <link rel="stylesheet" href="/assets/scholar.css?v=8">
+  <link rel="stylesheet" href="/assets/showcase.css?v=8">
+  {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=8">{% endif %}
+  <link rel="stylesheet" href="/assets/lakeside.css?v=8" media="screen">
+  <link rel="stylesheet" href="/assets/edition.css?v=8" media="screen">
+  <script defer src="/assets/scholar.js?v=8"></script>
+  <script defer src="/assets/lakeside.js?v=8"></script>
   {% if page.section == 'home' %}
-  <script defer src="/assets/notes.js?v=7"></script>
+  <script defer src="/assets/notes.js?v=8"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
   </script>
   {% elsif page.section == 'publications' %}
   <script defer src="/assets/orcid.js"></script>
-  <script defer src="/assets/figures.js?v=7"></script>
-  <script defer src="/assets/notes.js?v=7"></script>
+  <script defer src="/assets/figures.js?v=8"></script>
+  <script defer src="/assets/notes.js?v=8"></script>
   {% elsif page.section == 'photos' %}
-  <script defer src="/assets/photos.js?v=7"></script>
+  <script defer src="/assets/photos.js?v=8"></script>
   {% endif %}
 </head>
 <body class="{{ page.section }}" id="top">
@@ -46,6 +47,14 @@
 <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
 <header class="header">
   <div class="wrap bar">
+    <a class="lake-mark" href="/" aria-label="Home / 主页">
+      <svg viewBox="0 0 52 38" aria-hidden="true" focusable="false">
+        <circle cx="34.5" cy="8.5" r="5.3" fill="#d59658"/>
+        <path d="M1 26Q8 21 14 12L20 4 34 24H21L13 16Q8 23 1 26Z" fill="#224881"/>
+        <path d="M5 28Q13 27 25 21L33 16Q36 14 39 17L51 27Q38 21 28 25T5 28Z" fill="#678bb7"/>
+        <path d="M6 31Q17 33 28 30T48 30Q36 29 27 33T6 31Z" fill="#2b578b"/>
+      </svg>
+    </a>
     <button id="hamburger" class="interactive" aria-label="Menu / 菜单" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg><span lang="en">Menu</span><span lang="zh">菜单</span></button>
     <nav id="nav" aria-label="Main">
       <a href="/" {% if page.section == 'home' %}aria-current="page"{% endif %}><span lang="en">About</span><span lang="zh">简介</span></a>

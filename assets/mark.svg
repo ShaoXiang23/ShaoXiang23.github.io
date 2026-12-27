@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="6" fill="#244ac0"/>
-  <text x="32" y="50" fill="#ffffff" text-anchor="middle" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif" font-size="51" font-weight="bold">郭</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 38">
+  <style>@media(prefers-color-scheme:dark){.peak{fill:#94b5e8}.wave{fill:#c8defb}}</style>
+  <circle cx="34.5" cy="8.5" r="5.3" fill="#d59658"/>
+  <path d="M1 26Q8 21 14 12L20 4 34 24H21L13 16Q8 23 1 26Z" class="peak" fill="#224881"/>
+  <path d="M5 28Q13 27 25 21L33 16Q36 14 39 17L51 27Q38 21 28 25T5 28Z" fill="#678bb7"/>
+  <path d="M6 31Q17 33 28 30T48 30Q36 29 27 33T6 31Z" class="wave" fill="#2b578b"/>
 </svg>
