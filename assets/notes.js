@@ -88,7 +88,12 @@
   const menu = document.querySelector('.programme');
   if (!menu) return;
   const buttons = [...menu.querySelectorAll('button')];
+  const controls = document.querySelector('.film-controls');
+  if (!buttons.length || !controls) return;
+  let current = 0;
   function select(button) {
+    current = buttons.indexOf(button);
+    controls.querySelector('b').textContent = String(current + 1).padStart(2,'0');
     for (const b of buttons) {
       const on = b === button;
       b.setAttribute('aria-pressed',String(on));
@@ -103,13 +108,19 @@
       }
     };
     b.onkeydown = e => {
-      if (!['ArrowDown','ArrowUp'].includes(e.key)) return;
+      if (!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();
-      const next = buttons[(i + (e.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length];
+      const next = buttons[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
       next.focus();
       select(next);
     };
   });
+  function step(delta) {
+    select(buttons[(current + delta + buttons.length) % buttons.length]);
+  }
+  controls.querySelector('.previous-film').onclick = () => step(-1);
+  controls.querySelector('.next-film').onclick = () => step(1);
+  controls.hidden = false;
   select(buttons[0]);
   menu.hidden = false;
 })();

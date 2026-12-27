@@ -50,7 +50,11 @@
       <small lang="en">Hangzhou &nbsp; · &nbsp; 10 photographs</small><small lang="zh">杭州 &nbsp; · &nbsp; 10 张照片</small></div>
     </a>
     <div class="album-links">
-      {% for group in site.data.photos %}<a href="/photos/#{{ group.id }}"><span lang="en">{{ group.title }}</span><span lang="zh">{{ group.zh }}</span></a>{% endfor %}
+      {% for group in site.data.photos %}
+      {% assign photo = group.photos | first %}
+      {% if group.id == 'lake' %}{% assign photo = group.photos[1] %}{% endif %}
+      <a href="/photos/#{{ group.id }}"><img src="/images/hangzhou/{{ photo.slug }}-860.jpg" loading="lazy" alt=""><span lang="en">{{ group.title }}</span><span lang="zh">{{ group.zh }}</span></a>
+      {% endfor %}
     </div>
   </section>
 </div>

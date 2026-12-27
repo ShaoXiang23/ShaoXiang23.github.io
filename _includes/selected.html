@@ -12,10 +12,11 @@
         {% capture term %}<span class="phrase">{{ phrase }}</span>{% endcapture %}
         {% assign display_title = display_title | replace: phrase, term %}
       {% endfor %}
-      <h3><a href="/publications/#{{ work.id }}"><span lang="en">{{ work.title | escape }}</span><span lang="zh">{{ display_title }}</span></a></h3>
+      <h3><a href="/publications/#{{ work.id }}"><span lang="en">{{ work.display_title | default: work.title | escape }}</span><span lang="zh">{{ display_title }}</span></a></h3>
       {% assign authors = work.authors | split: ', ' %}
       <p class="byline">{% for author in authors %}{% unless forloop.first %}, {% endunless %}{% if author == 'Shaoxiang Guo' %}<strong>{{ author }}</strong>{% else %}<span class="author">{{ author | escape }}</span>{% endif %}{% endfor %}{% if work.id == 'alignment' %} <small lang="en">· Equal contribution by the first two authors</small><small lang="zh">· 前两位为共同第一作者</small>{% endif %}</p>
     </div>
+    <svg class="paper-arrow" aria-hidden="true"><use href="#arrow"/></svg>
   </article>
   {% endif %}
   {% endfor %}

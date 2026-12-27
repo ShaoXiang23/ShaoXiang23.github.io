@@ -22,8 +22,8 @@
         {% endif %}
       </div>
       <div class="work">
-        <h3><a href="{{ work.url }}"><span lang="en">{{ work.title | escape }}</span><span lang="zh">{{ work.title_zh | escape }}</span> <svg><use href="#out"/></svg></a></h3>
-        <p class="original-title" lang="zh">{{ work.title | escape }}</p>
+        <h3><a href="{{ work.url }}"><span lang="en">{{ work.display_title | default: work.title | escape }}</span><span lang="zh">{{ work.title_zh | escape }}</span> <svg><use href="#out"/></svg></a></h3>
+        <p class="original-title" lang="zh">{{ work.display_title | default: work.title | escape }}</p>
         <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}</p>
         {% if work.id == 'alignment' %}<small lang="en">Shaoxiang Guo and Donald Risbridger contributed equally.</small><small lang="zh">郭少翔与 Donald Risbridger 为共同第一作者。</small>{% endif %}
         {% if featured %}<p class="abstract" lang="en">{{ work.intro | escape }}</p><p class="abstract" lang="zh">{{ work.cn | escape }}</p>{% endif %}

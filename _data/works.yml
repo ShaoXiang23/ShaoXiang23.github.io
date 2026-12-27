@@ -2,6 +2,7 @@
   short: "Pattern Recognition"
   kind: "journal"
   title: "A two-stage learning framework with a beam image dataset for automatic laser resonator alignment"
+  display_title: "A Two-Stage Learning Framework with a Beam Image Dataset for Automatic Laser Resonator Alignment"
   venue: "Pattern Recognition"
   year: 2026
   authors: "Shaoxiang Guo, Donald Risbridger, David A. Robb, Xianwen Kong, M. J. Daniel Esser, Michael J. Chantler, Richard M. Carter, Mustafa Suphi Erden"
@@ -24,6 +25,7 @@
   short: "Knowledge-Based Systems"
   kind: "journal"
   title: "Camera-Space hand mesh reconstruction from a monocular image via pseudo stereo perception"
+  display_title: "Camera-Space Hand Mesh Reconstruction from a Monocular Image via Pseudo Stereo Perception"
   venue: "Knowledge-Based Systems"
   year: 2026
   authors: "Shaoxiang Guo, Qing Cai, Wankun Chen, Jingyi Sun, Hui Yu, Junyu Dong"
@@ -66,6 +68,7 @@
   short: "IIKI"
   kind: "conference"
   title: "Multi-head Attention Mechanism and Dynamic Semantic Graph Convolution for Facial Action Unit Intensity Estimation"
+  display_title: "Multi-Head Attention Mechanism and Dynamic Semantic Graph Convolution for Facial Action Unit Intensity Estimation"
   venue: "2024 International Conference on Identification, Information and Knowledge in the Internet of Things (IIKI)"
   year: 2024
   authors: "Na Yi, Shaoxiang Guo, Qingxuan Lv, Ting Wang, Shu Zhang, Junyu Dong"
@@ -88,6 +91,7 @@
   short: "ICME"
   kind: "conference"
   title: "GaitMA: Pose-guided Multi-modal Feature Fusion for Gait Recognition"
+  display_title: "GaitMA: Pose-Guided Multi-Modal Feature Fusion for Gait Recognition"
   venue: "2024 IEEE International Conference on Multimedia and Expo (ICME)"
   year: 2024
   authors: "Fanxu Min, Shaoxiang Guo, Hao Fan, Junyu Dong"
@@ -121,6 +125,7 @@
   short: "IEEE SWC"
   kind: "conference"
   title: "A Multi-task Interaction Mechanism for 3D hand pose estimation from RGB image"
+  display_title: "A Multi-Task Interaction Mechanism for 3D Hand Pose Estimation from RGB Image"
   venue: "2023 IEEE Smart World Congress (SWC)"
   year: 2023
   authors: "Jingyi Sun, Shaoxiang Guo, Junyu Dong, Shu Zhang"
@@ -146,6 +151,7 @@
   short: "IEEE TCSVT"
   kind: "journal"
   title: "3D Hand Pose Estimation From Monocular RGB With Feature Interaction Module"
+  display_title: "3D Hand Pose Estimation from Monocular RGB with Feature Interaction Module"
   venue: "IEEE Transactions on Circuits and Systems for Video Technology"
   year: 2022
   authors: "Shaoxiang Guo, Eric Rigall, Yakun Ju, Junyu Dong"
@@ -190,6 +196,7 @@
   short: "IEEE TIM"
   kind: "journal"
   title: "Incorporating Lambertian Priors Into Surface Normals Measurement"
+  display_title: "Incorporating Lambertian Priors into Surface Normals Measurement"
   venue: "IEEE Transactions on Instrumentation and Measurement"
   year: 2021
   authors: "Yakun Ju, Muwei Jian, Shaoxiang Guo, Yingyu Wang, Huiyu Zhou, Junyu Dong"
@@ -204,6 +211,7 @@
   short: "IEEE TCSVT"
   kind: "journal"
   title: "Graph-Based CNNs With Self-Supervised Module for 3D Hand Pose Estimation From Monocular RGB"
+  display_title: "Graph-Based CNNs with Self-Supervised Module for 3D Hand Pose Estimation from Monocular RGB"
   venue: "IEEE Transactions on Circuits and Systems for Video Technology"
   year: 2021
   authors: "Shaoxiang Guo, Eric Rigall, Lin Qi, Xinghui Dong, Haiyan Li, Junyu Dong"
