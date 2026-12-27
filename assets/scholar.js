@@ -9,6 +9,7 @@
     $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
     $('#lang').setAttribute('aria-label', zh() ? 'Switch to English' : '切换到中文');
     $('#hamburger').setAttribute('aria-label', zh() ? '打开或收起菜单' : 'Toggle menu');
+    if ($('#edinburgh-link')) $('#edinburgh-link').title = zh() ? '查看爱丁堡的研究经历和合作者' : 'Research and collaborators in Edinburgh';
     for (const img of document.querySelectorAll('img[data-zh]')) {
       if (!img.dataset.en) img.dataset.en = img.alt;
       img.alt = zh() ? img.dataset.zh : img.dataset.en;
@@ -68,9 +69,11 @@
     let count = 0;
     for (const paper of papers) {
       const text = paper.textContent.toLowerCase();
-      paper.hidden = (group !== 'all' && paper.dataset.kind !== group) || !words.every(word => text.includes(word));
+      const inGroup = group === 'first' ? paper.dataset.first === 'true' : group === 'all' || paper.dataset.kind === group;
+      paper.hidden = !inGroup || !words.every(word => text.includes(word));
       if (!paper.hidden) count++;
     }
+    $('#export-bib').disabled = count === 0;
     $('#result').textContent = count === 0
       ? (zh() ? '未找到匹配的结果，请尝试其他关键词或类别。' : 'No matches. Try another keyword or category.')
       : (zh() ? '共 ' + count + ' 项' : count + (count === 1 ? ' result' : ' results'));
@@ -83,11 +86,54 @@
       buttons.forEach(b => b.setAttribute('aria-pressed', String(btn === b)));
       filter();
     });
+    document.addEventListener('clearfilters', () => {
+      search.value = '';
+      $('#types [data-type=all]').click();
+    });
+    const revealPaper = () => {
+      const entry = papers.find(p => '#' + p.id === location.hash);
+      if (!entry) return;
+      if (entry.hidden) document.dispatchEvent(new Event('clearfilters'));
+      entry.scrollIntoView({behavior:'instant',block:'start'});
+    };
+    $('#export-bib').onclick = () => {
+      const records = papers.filter(p => !p.hidden).map(p => p.querySelector('pre').textContent.trim());
+      if (!records.length) return;
+      const url = URL.createObjectURL(new Blob([records.join('\n\n') + '\n'], {type:'application/x-bibtex;charset=utf-8'}));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Shaoxiang-Guo-' + (group === 'first' ? 'first-author' : group) + '.bib';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+    };
     filter();
+    window.addEventListener('hashchange', revealPaper);
+    if (location.hash) document.fonts.ready.then(revealPaper);
   }
 
   if (document.body.classList.contains('home')) {
+    const link = $('#edinburgh-link');
+    const dialog = $('#edinburgh-team');
+    if (dialog?.showModal) {
+      link.setAttribute('aria-haspopup','dialog');
+      link.setAttribute('aria-controls',dialog.id);
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      };
+      dialog.querySelector('.dismiss').onclick = () => dialog.close();
+      dialog.onclick = event => {
+        if (event.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+      };
+    }
     const preserveAnchor = () => {
+      if (['#optics','#joints'].includes(location.hash)) location.replace('/publications/' + location.search + location.hash);
       if (location.hash === '#education') location.replace('/cv/' + location.hash);
     };
     window.addEventListener('hashchange', preserveAnchor);

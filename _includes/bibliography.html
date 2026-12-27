@@ -5,15 +5,20 @@
   <div id="updates" hidden></div>
   <div class="filters interactive">
     <div id="types" role="group" aria-label="Publication type / 成果类型">
-      {% assign types = "all,journal,conference,abstract,preprint" | split: "," %}
-      {% assign english = "All,Journals,Conferences,Abstracts,Preprints" | split: "," %}
-      {% assign chinese = "全部,期刊,会议,摘要,预印本" | split: "," %}
+      {% assign types = "all,first,journal,conference,abstract,preprint" | split: "," %}
+      {% assign english = "All,First author,Journals,Conferences,Abstracts,Preprints" | split: "," %}
+      {% assign chinese = "全部,第一作者,期刊,会议,摘要,预印本" | split: "," %}
       {% for type in types %}
       <button data-type="{{ type }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><span lang="en">{{ english[forloop.index0] }}</span><span lang="zh">{{ chinese[forloop.index0] }}</span></button>
       {% endfor %}
     </div>
     <input type="search" id="search" placeholder="Search papers, authors, years…" aria-label="Search publications / 检索论文">
   </div>
-  <div id="result" aria-live="polite"></div>
+  <div class="results-bar">
+    <div id="result" aria-live="polite"></div>
+    <button id="export-bib" class="interactive"><span lang="en">Export results as BibTeX</span><span lang="zh">导出当前结果的 BibTeX</span> ↓</button>
+  </div>
   {% include papers.html %}
 </section>
+{% include viewer.html %}
+{% include notes.html %}

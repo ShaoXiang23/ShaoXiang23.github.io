@@ -1,0 +1,14 @@
+<div class="papers">
+  {% for work in site.data.works %}
+  {% assign lead_author = work.authors | split: ', ' | first %}
+  {% if work.selected and lead_author == 'Shaoxiang Guo' %}
+  <article id="{{ work.id }}" class="paper">
+    <div class="venue"><span>{{ work.short }}</span><time>{{ work.year }}</time></div>
+    <div>
+      <h3><a href="/publications/#{{ work.id }}"><span lang="en">{{ work.title | escape }}</span><span lang="zh">{{ work.title_zh | escape }}</span></a></h3>
+      <p class="byline">{{ work.authors | escape | replace: 'Shaoxiang Guo', '<strong>Shaoxiang Guo</strong>' }}{% if work.id == 'alignment' %} <small lang="en">· Equal contribution by the first two authors</small><small lang="zh">· 前两位为共同第一作者</small>{% endif %}</p>
+    </div>
+  </article>
+  {% endif %}
+  {% endfor %}
+</div>

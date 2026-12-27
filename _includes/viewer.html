@@ -1,17 +1,9 @@
 <dialog id="viewer" aria-labelledby="figure-title">
   <div class="heading"><strong id="figure-title"></strong><button id="close" aria-label="Close / 关闭" autofocus>×</button></div>
-  <img id="original" alt="">
-  <div id="model" hidden>
-    <canvas id="hand3d" width="1440" height="700" aria-label="Interactive illustration of a hand in 3D / 三维手部几何示意"></canvas>
-    <div class="controls">
-      <button id="spin"></button>
-      <input type="range" min="-78" max="78" value="-24" id="angle" aria-label="View angle / 视角">
-      <output for="angle" id="degrees"></output>
-    </div>
-  </div>
+  <img id="original" referrerpolicy="no-referrer" alt="">
   <p id="caption"></p>
   <div class="heading">
     <a id="source" class="more"><span lang="en">Paper</span><span lang="zh">论文</span><svg><use href="#out"/></svg></a>
-    <a id="fullsize" class="more" target="_blank" rel="noopener"><span lang="en">Full size</span><span lang="zh">查看原图</span><svg><use href="#out"/></svg></a>
+    <a id="fullsize" class="more" target="_blank" rel="noopener noreferrer"><span lang="en">Full size</span><span lang="zh">查看原图</span><svg><use href="#out"/></svg></a>
   </div>
 </dialog>

@@ -1,4 +1,5 @@
 (() => {
+  if (!document.getElementById('study')) return;
   // The four rows are crops of Figure 10. No synthetic data or model output.
   for (const button of document.querySelectorAll('[data-trial]')) {
     button.onclick = () => {
@@ -40,7 +41,7 @@
 
 (() => {
   const study = document.getElementById('study');
-  if (study.showModal) {
+  if (study?.showModal) {
     const studies = [...document.querySelectorAll('#studies .note')];
     study.append(...studies);
     let origin;
@@ -50,7 +51,8 @@
         if (study.open) study.close();
         return;
       }
-      origin = document.querySelector('.paper a[href="/#' + example.id + '"]');
+      origin = document.querySelector('.paper a[href="/publications/#' + example.id + '"]');
+      if (origin.closest('.paper').hidden) document.dispatchEvent(new Event('clearfilters'));
       studies.forEach(el => el.hidden = el !== example);
       if (!study.open) {
         origin.closest('.paper').scrollIntoView({behavior:'instant',block:'center'});
@@ -58,7 +60,7 @@
       }
       study.scrollTop = 0;
     }
-    document.querySelectorAll('.paper a[href="/#joints"],.paper a[href="/#optics"]').forEach(link => {
+    document.querySelectorAll('.paper a[href="/publications/#joints"],.paper a[href="/publications/#optics"]').forEach(link => {
       link.setAttribute('aria-haspopup','dialog');
       link.addEventListener('click', e => {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -84,6 +86,7 @@
   }
 
   const menu = document.querySelector('.programme');
+  if (!menu) return;
   const buttons = [...menu.querySelectorAll('button')];
   function select(button) {
     for (const b of buttons) {

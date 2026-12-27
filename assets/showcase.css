@@ -1,16 +1,17 @@
-/* Research affiliations */
-.colleagues{border-bottom:1px solid var(--line)}
-.colleagues summary{display:flex;align-items:center;gap:16px;list-style:none;cursor:pointer;color:var(--ink);font-weight:580;padding:15px 0}
-.colleagues summary::-webkit-details-marker{display:none}
-.colleagues summary:after{content:"+";margin-left:auto;font:24px/1 Georgia;color:var(--link)}
-.colleagues[open] summary:after{content:"−"}
-.colleagues summary [aria-hidden]{font-size:14px;color:var(--soft);font-weight:400}
-.colleagues>div{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:3px 0 22px}
-.colleagues a{color:var(--soft);font-size:14px;line-height:1.5}
-.colleagues strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-.colleagues svg,.film h3 svg{height:14px;width:14px;vertical-align:baseline;color:var(--soft)}
-.colleagues a:hover,.film a:hover,.print:hover,.cover:hover{text-decoration:none}
-.colleagues a:hover strong,.film a:hover h3,.colleagues summary:hover{color:var(--link)}
+/* Edinburgh appointment */
+#edinburgh-team{width:min(835px,92%);border-radius:8px;padding-bottom:24px}
+#edinburgh-team .heading{padding:9px 0}
+#edinburgh-team h2{font-size:clamp(24px,3vw,34px);margin:6px 0 16px}
+#edinburgh-team h3{font-size:18px;margin:20px 0 10px}
+.team-date{color:var(--link);font-weight:550;font-variant-numeric:tabular-nums}
+.team-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.team-members a{color:var(--soft);font-size:14px;line-height:1.45;border-top:1px solid var(--line);padding:10px 0}
+.team-members strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+.team-members svg,.film h3 svg{height:14px;width:14px;vertical-align:baseline;color:var(--soft)}
+.team-members a:hover,.film a:hover,.print:hover,.cover:hover{text-decoration:none}
+.team-members a:hover strong,.film a:hover h3{color:var(--link)}
+#edinburgh-team .links{margin-top:14px;gap:12px 22px;font-size:15px}
+@media(max-width:580px){.team-members{grid-template-columns:1fr}#edinburgh-team p{font-size:15px;line-height:1.6}}
 #study .note{margin:0;border:none;padding:8px 0 28px}
 #study .note h3{font-size:clamp(23px,2.15vw,31px)}
 .dismiss{font-size:15px;color:var(--link);padding:7px 0 7px 12px}
@@ -103,7 +104,7 @@ html:not(.js) .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(mi
   .prints{--side:calc((100% - 99px) / 3);gap:17px}
 }
 @media(max-width:800px){
-  .colleagues>div{grid-template-columns:1fr 1fr}
+
   .screening,.afterword{grid-template-columns:1fr;gap:22px}
   .programme button{padding:11px 12px}
   .album{border-top:1px solid var(--line)!important}
@@ -118,9 +119,9 @@ html:not(.js) .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(mi
   .home #honors .history p{font-size:15px}
 }
 @media(max-width:580px){
-  .colleagues>div{grid-template-columns:1fr;gap:13px}
-  .colleagues summary{font-size:14px;gap:8px}
-  .colleagues summary [aria-hidden]{display:none}
+
+
+
   .still>span{padding:7px 10px;font-size:13px;bottom:9px;left:9px}
   .programme button{grid-template-columns:27px 1fr auto;padding:11px}
   .programme .num{font-size:20px}
@@ -143,7 +144,7 @@ html:not(.js) .reel{display:grid;grid-template-columns:repeat(auto-fit,minmax(mi
   .collection{padding:24px 0}
 }
 @media print{
-  .colleagues,.programme,.album,.credits{display:none}
+  .programme,.album,.credits{display:none}
   .screening,.afterword{display:block}
   .cv #experience .history,.cv #education .history{padding:5pt 0}
 }

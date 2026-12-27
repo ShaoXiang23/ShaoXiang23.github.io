@@ -32,11 +32,12 @@
   volume: "339"
   selected: true
   url: "https://doi.org/10.1016/j.knosys.2026.115583"
-  image: "/images/demo2.png"
+  image: "https://ars.els-cdn.com/content/image/1-s2.0-S0950705126003230-gr2_lrg.jpg"
+  thumb: "https://ars.els-cdn.com/content/image/1-s2.0-S0950705126003230-gr2.jpg"
   intro: "We train the model to estimate depth by matching features from the original image with those of a virtual second view. At inference, a single image is enough to recover the hand mesh and its position relative to the camera."
   cn: "训练时，模型通过匹配原始视角与虚拟视角的特征来学习深度。推理时，单张图像就能用于重建手部网格，并确定手相对于相机的位置。"
-  caption: "Geometric illustration. Drag the slider to see how finger spacing changes with the viewpoint."
-  captioncn: "三维几何示意。拖动滑块改变视角，观察手指在画面中相对位置的变化。"
+  caption: "Fig. 2. PS-HPME uses a feature encoder, a pseudo stereo system and a hand mesh recovery module. Guo et al., Knowledge-Based Systems 339 (2026), 115583."
+  captioncn: "图 2. PS-HPME 的三个模块分别负责特征编码、伪立体感知和手部网格重建。Guo 等，Knowledge-Based Systems 339 (2026), 115583。"
   title_zh: "基于伪立体感知的单目手部网格重建与相机空间定位"
 
 - id: "ilas"

@@ -10,7 +10,7 @@
   <meta property="og:image" content="{{ site.url }}{% if page.section == 'photos' %}/images/hangzhou/causeway-860.jpg{% else %}/images/wechat1.png{% endif %}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <link rel="icon" href="/assets/mark.svg?v=6" type="image/svg+xml">
+  <link rel="icon" href="/assets/mark.svg?v=7" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="/assets/newsreader.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/dm-sans.woff2" crossorigin>
   <script>
@@ -22,22 +22,23 @@
       if (localStorage.getItem('sg-lang') === 'zh') root.lang = 'zh';
     } catch {}
   </script>
-  <link rel="stylesheet" href="/assets/scholar.css?v=6">
-  <link rel="stylesheet" href="/assets/showcase.css?v=6">
-  {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=6">{% endif %}
-  <link rel="stylesheet" href="/assets/lakeside.css?v=6" media="screen">
-  <script defer src="/assets/scholar.js?v=6"></script>
-  <script defer src="/assets/lakeside.js?v=6"></script>
+  <link rel="stylesheet" href="/assets/scholar.css?v=7">
+  <link rel="stylesheet" href="/assets/showcase.css?v=7">
+  {% if page.section == 'cv' %}<link rel="stylesheet" href="/assets/vita.css?v=7">{% endif %}
+  <link rel="stylesheet" href="/assets/lakeside.css?v=7" media="screen">
+  <script defer src="/assets/scholar.js?v=7"></script>
+  <script defer src="/assets/lakeside.js?v=7"></script>
   {% if page.section == 'home' %}
-  <script defer src="/assets/figures.js?v=6"></script>
-  <script defer src="/assets/notes.js?v=6"></script>
+  <script defer src="/assets/notes.js?v=7"></script>
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Shaoxiang Guo","alternateName":"郭少翔","jobTitle":"Postdoctoral Researcher","worksFor":{"@type":"CollegeOrUniversity","name":"Zhejiang University"},"url":"{{ site.url }}/","image":"{{ site.url }}/images/wechat1.png","sameAs":["{{ site.author.orcid }}","https://github.com/ShaoXiang23","https://scholar.google.com/citations?user=dtqh5RQAAAAJ"]}
   </script>
   {% elsif page.section == 'publications' %}
   <script defer src="/assets/orcid.js"></script>
+  <script defer src="/assets/figures.js?v=7"></script>
+  <script defer src="/assets/notes.js?v=7"></script>
   {% elsif page.section == 'photos' %}
-  <script defer src="/assets/photos.js?v=6"></script>
+  <script defer src="/assets/photos.js?v=7"></script>
   {% endif %}
 </head>
 <body class="{{ page.section }}" id="top">

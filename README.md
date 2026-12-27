@@ -10,7 +10,7 @@ This repository serves my bilingual research site on GitHub Pages. It includes a
 
 - Edit the English and Chinese introductions in [profile.html](_includes/profile.html), appointments in [positions.html](_includes/positions.html) and education in [resume.html](_includes/resume.html). The homepage and CV share [honors.html](_includes/honors.html).
 - Update contact and profile links in [_config.yml](_config.yml).
-- Keep papers in [works.yml](_data/works.yml) in reverse chronological order. Use the final publication title, author order, venue and DOI. Featured items also include a figure, a caption and a short explanation in each language.
+- Keep papers in [works.yml](_data/works.yml) in reverse chronological order. Use the final publication title, author order, venue and DOI. The [homepage index](_includes/selected.html) lists five first-author papers and links to their records in the [bibliography](_includes/bibliography.html). Keep publication IDs stable so that links to individual papers keep working. Add the figure, caption and short description to the publication data for each selected paper. The bibliography can export all filtered records as BibTeX.
 - Maintain video links in [demos.yml](_data/demos.yml). The clips stay on the original hosting services.
 - The photo album uses [photos.yml](_data/photos.yml) and two web sizes per photograph in [images/hangzhou](images/hangzhou). Each file name ends in the length of its longer side in pixels.
 
@@ -33,6 +33,8 @@ Use `bundle install` and `bundle exec jekyll serve` to preview the site locally.
 The repository originated from [Academic Pages](https://github.com/academicpages/academicpages.github.io), built on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes) by Michael Rose. The original [license](LICENSE) is retained. [DM Sans](assets/dm-sans-license.txt) and [Newsreader](assets/newsreader-license.txt) are distributed under the SIL Open Font License. Publication figures belong to their respective authors and publishers.
 
 ## Image credits
+
+- The PS-HPME architecture diagram is [Fig. 2, Guo et al., Knowledge-Based Systems 339, 115583 (2026)](https://doi.org/10.1016/j.knosys.2026.115583). Both image sizes are served by Elsevier. The two-hand reconstruction video is a separate demonstration.
 
 - *Snow at West Lake* photographs © Shaoxiang Guo, December 2026.
 - [South Gate of Zhejiang University Zijingang Campus](https://commons.wikimedia.org/wiki/File:South_Gate_of_Zhejiang_University_Zijingang_Campus.jpg) by 星幻丶碎梦, [Edinburgh panorama](https://commons.wikimedia.org/wiki/File:Edinburgh_panorama_2014-07-06_%2802%29.jpg) by Katie Chan, and [Yushan Campus from Signal Hill](https://commons.wikimedia.org/wiki/File:从信号山旋转观景楼看中国海洋大学鱼山校区.jpg) by Sprt98. The three photographs and their display crops are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
